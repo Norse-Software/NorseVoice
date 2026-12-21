@@ -20,7 +20,7 @@ serde_json.workspace = true
 rustix = { version = "1", default-features = false, features = ["std", "fs", "event"] }
 # Gain on the RØDE microphones is a USB audio control: read and set through the kernel's ALSA
 # control interface (what amixer cget/cset do), with alsa-lib's safe wrappers (`uac::system`).
-alsa = "0.11"
+alsa = "0.12"
 
 [dev-dependencies]
 norse-rustguard = { workspace = true, features = ["testkit"] }
