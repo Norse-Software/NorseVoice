@@ -1,0 +1,71 @@
+name: Bug report
+description: Something does not work as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report a problem.
+
+        **Never attach USB captures, and never paste serial numbers.** Leave out file names, recordings
+        and anything else you do not want to share. Security problems go through the security policy.
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Existing issues
+      options:
+        - label: I searched the existing issues and this problem is not reported yet
+          required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Norse Voice version
+      description: "`norse-voiced --version`"
+    validations:
+      required: true
+  - type: input
+    id: microphone
+    attributes:
+      label: Microphone and its firmware version
+      description: The Microphone tab shows both.
+      placeholder: RØDE PodMic USB, firmware 1.1.9
+  - type: input
+    id: os
+    attributes:
+      label: Linux distribution and desktop
+      placeholder: Fedora 44, KDE Plasma on Wayland
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: How you installed it
+      options:
+        - .deb package
+        - .rpm package
+        - Arch package
+        - Slackware package
+        - tar.xz
+        - Built from source
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (optional)
+      description: "`journalctl --user -u norse-voiced -n 100`. Read it before you paste it."
+      render: text

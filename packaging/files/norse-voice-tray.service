@@ -1,0 +1,18 @@
+[Unit]
+Description=Norse Voice tray icon (hidden until a microphone is connected)
+Documentation=https://github.com/Norse-Software/NorseVoice
+# Enabled by the app the first time it opens (D15); started with the graphical session.
+PartOf=graphical-session.target
+After=graphical-session.target norse-voiced.service
+Wants=norse-voiced.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/norse-voice --tray
+# "Quit tray" exits cleanly and is respected until the next login.
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=graphical-session.target

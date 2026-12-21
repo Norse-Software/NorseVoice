@@ -1,0 +1,30 @@
+[package]
+name = "nv-soundboard"
+description = "Norse Voice: soundboard data model, bank/pad persistence, validation, and LUFS normalization planning (D17.33)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+nv-look.workspace = true
+serde.workspace = true
+toml.workspace = true
+# MIT, pure-Rust port of libebur128 (already in workspace Cargo.lock).
+ebur128 = "0.1.11"
+# MPL-2.0 (Exhibit A only, GPL-3.0-or-later compatible; already in workspace Cargo.lock).
+symphonia = { version = "0.6", features = ["flac", "wav", "aiff", "caf", "mp3", "ogg", "vorbis", "alac", "isomp4", "aac"] }
+# MIT OR Apache-2.0 over libopus (BSD-3-Clause; already in workspace Cargo.lock).
+opus = "0.4"
+# BSD-3-Clause, pure-Rust Ogg container (already in workspace Cargo.lock).
+ogg = "0.9"
+# MIT OR Apache-2.0, pure-Rust SHA-256 (already in workspace Cargo.lock).
+sha2 = "0.11"
+
+[dev-dependencies]
+nv-export.workspace = true
+
+[lints]
+workspace = true

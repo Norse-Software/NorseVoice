@@ -1,0 +1,12 @@
+                   |-----handy-ruler------------------------------------------------------|
+norse-voice-enhance: norse-voice-enhance (voice enhancement & speech worker)
+norse-voice-enhance:
+norse-voice-enhance: Optional processing worker (norse-voice-enhance) for Norse Voice.
+norse-voice-enhance: Runs offline noise reduction (DeepFilterNet3 on CPU) and speech
+norse-voice-enhance: transcription (whisper.cpp on CPU or GPU via Vulkan), plus verified
+norse-voice-enhance: model downloads, in a sandboxed child process.
+norse-voice-enhance:
+norse-voice-enhance: Requires the Vulkan loader (libvulkan.so.1); GPU drivers are
+norse-voice-enhance: optional and jobs fall back to CPU when no Vulkan GPU is present.
+norse-voice-enhance:
+norse-voice-enhance: License: GPL-3.0-or-later

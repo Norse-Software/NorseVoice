@@ -1,0 +1,8 @@
+# Trusted release signing keys: the PUBLIC keys whose signature on a release's SHA256SUMS is
+# accepted. Built into the app and the root helper (crates/nv-update/src/keys.rs).
+#
+# Format: release <id> <base64 Ed25519 public key>      (one line per key)
+# Several lines are allowed: during a key rotation the old and the new key are both trusted. Only
+# PUBLIC keys belong here; the private key is kept offline by the maintainer.
+
+release norse-2026-11 ESMkJcrNPapMu0Q0Fs8tuANxnnwQZCs3xP9mBTjTxtc=

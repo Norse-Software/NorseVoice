@@ -1,0 +1,36 @@
+[package]
+name = "nv-speech"
+description = "Norse Voice: on-device speech recognition (whisper.cpp on the CPU or Vulkan), transcript.json and text-based cutting"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[features]
+# Off by default: the CPU build needs no GPU SDK. The packaged worker turns it on.
+default = []
+# GPU through ggml's Vulkan backend (research 06 §4.4, D17.32: Vulkan first). Building needs the
+# Vulkan headers (vulkan-headers / libvulkan-dev) and glslc (shaderc); running needs only the
+# Vulkan loader libvulkan.so.1, which every desktop has. No NVIDIA code is linked: the driver is a
+# system library behind a standard interface (GPLv3 §1). CUDA is never a feature of ours.
+vulkan = ["whisper-rs/vulkan"]
+
+[dependencies]
+nv-record.workspace = true
+# The model list (lean catalogue, no HTTP), re-exported as `catalog`.
+nv-models.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# Safe Rust API over whisper.cpp. whisper-rs and whisper-rs-sys are Unlicense; the whisper.cpp and
+# ggml sources bundled in whisper-rs-sys are MIT. Both are GPL-3.0-compatible. CPU by default,
+# Vulkan with our `vulkan` feature, no OpenMP. Building needs cmake, a C and C++ compiler and
+# libclang (bindgen); the fixed CPU flags (portable release builds) are in .cargo/config.toml.
+# The `unsafe` lives in whisper-rs and whisper-rs-sys, not here.
+whisper-rs = { version = "0.16", default-features = false }
+# SHA-256 of the model file for transcript.json. MIT OR Apache-2.0, already in the workspace tree.
+sha2 = "0.11"
+
+[lints]
+workspace = true

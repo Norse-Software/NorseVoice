@@ -1,0 +1,47 @@
+[package]
+name = "nv-audio"
+description = "Norse Voice: the audio engine (norse-voice-engine), an ordinary PipeWire client started by the service"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "norse-voice-engine"
+path = "src/main.rs"
+
+[features]
+# The PipeWire backend. The service depends on this crate without it (it only needs the engine
+# protocol), so norse-voiced never links libpipewire.
+default = ["pipewire"]
+pipewire = ["dep:pipewire"]
+
+[dependencies]
+nv-dsp.workspace = true
+nv-ipc.workspace = true
+nv-record.workspace = true
+# Stereo loudness of the recorded mix (MIT, already used by nv-dsp).
+ebur128 = "0.1.11"
+serde.workspace = true
+serde_json.workspace = true
+# Lock-free single-producer ring from the PipeWire callback to the meter thread (MIT OR Apache-2.0).
+rtrb = "0.4"
+# PipeWire client bindings (MIT). No version feature above v0_3_49: with v0_3_50 the engine would
+# need the function pw_stream_get_time_n() and could not start on PipeWire 0.3.48 and older (Ubuntu
+# 22.04, Slackware 15.0). Needs libpipewire-0.3 headers (0.3.65 or newer) and libclang to build.
+pipewire = { version = "0.10", optional = true, features = ["v0_3_49"] }
+# MPL-2.0 audio decoder (already in workspace Cargo.lock) for soundboard clips.
+symphonia = { version = "0.6", features = ["flac", "wav", "aiff", "caf", "mp3", "ogg", "vorbis", "alac", "isomp4", "aac"] }
+
+[dev-dependencies]
+# Counts heap allocations in the real-time safety tests. Licence: MIT OR Apache-2.0.
+allocation-counter = "0.8.1"
+# Reads WAV files back in recording integration tests (Apache-2.0, already in workspace lock).
+hound = "3"
+# Verifies Cue-only recording checksums (MIT OR Apache-2.0, already in workspace lock).
+sha2 = "0.11"
+
+[lints]
+workspace = true

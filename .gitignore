@@ -1,0 +1,14 @@
+/target/
+**/*.rs.bk
+# Raw USB captures and firmware never go into git (CONTRIBUTING.md).
+/captures/
+*.pcap
+*.pcapng
+*.bin
+*.dfu
+# Local notes and editor files
+*.local.md
+.claude/
+.idea/
+.vscode/
+dist/

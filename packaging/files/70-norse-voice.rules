@@ -1,0 +1,27 @@
+# Norse Voice: gives the logged-in user access to supported USB microphones (uaccess).
+# License: GPL-3.0-or-later
+#
+# Installed as /usr/lib/udev/rules.d/70-norse-voice.rules. The number 70 makes it sort before
+# 73-seat-late.rules, which is where logind applies the uaccess tag as an ACL on the device node.
+#
+# Only exact vendor and product ids are listed, never the whole vendor. The bootloader id
+# (19f7:004b) is deliberately NOT listed: we never touch firmware update mode.
+# The Wireless Micro receiver (19f7:006a) was verified in our own captures on 12 Dec 2026.
+# No bootloader id of the NT-USB+ (19f7:0035) is known, and none is guessed.
+
+ACTION=="remove", GOTO="norse_voice_end"
+
+# The USB device node (/dev/bus/usb/...) is deliberately NOT opened up: that would let a user
+# program reset the device or claim its audio interface, and Norse Voice never needs it.
+
+# PodMic USB: its hidraw nodes.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="19f7", ATTRS{idProduct}=="004a", TAG+="uaccess"
+
+# Wireless Micro (USB-C receiver): its hidraw nodes.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="19f7", ATTRS{idProduct}=="006a", TAG+="uaccess"
+
+# NT-USB+: its hidraw node (interface 3, the same HID report descriptor as the PodMic USB).
+# 19f7:0035 was seen in our own capture on 19 Dec 2026. Its vendor interface is never opened.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="19f7", ATTRS{idProduct}=="0035", TAG+="uaccess"
+
+LABEL="norse_voice_end"

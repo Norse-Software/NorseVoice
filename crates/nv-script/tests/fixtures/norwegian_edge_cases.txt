@@ -1,0 +1,20 @@
+# Innledning
+
+Velkommen tilbake. I dag tester vi PodMic-mikrofonen den 14. dec i studioet, bl.a. med f.eks. støy-port, kompressor osv. for ca. 200 kr.
+Se nr. 5 kl. 12 og merk at Ø. Å. Hansen møtte oss den 17. mai i fjor.
+<!-- Skjult kommentar som ikke skal vises -->
+
+# Lydoppsett
+
+«Første setning.» Andre setning.
+Vent litt... hva skjedde? Vent litt... Nå skjer det!
+Åpne https://example.com/lyd for mer info. // Trykk deretter på opptaksknappen.
+
+[pause]
+[pause 1.5s]
+---
+
+## Avslutning
+
+Takk for at du så på [note: smil til kamera].
+> husk å sjekke nivåene før eksport

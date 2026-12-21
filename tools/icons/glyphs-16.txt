@@ -1,0 +1,21 @@
+# Interface icons of Norse Voice: hand-tuned 16 grid masters.
+#
+# Copied from Norse Vecpixel (commit afd5ddf; Norse Software, MIT; D35), reduced to the icons used here.
+#
+# The 16 grid: stroke 1.5 on the half-pixel lattice (ends, corners and straight edges on x.5), live area about
+# 1.5..14.5, centre 8. Every icon NOT listed here is derived from its 24 master by `derive16` in make_icons.py
+# (scale 2/3, points snapped to the lattice). An entry here replaces the derived one.
+
+= eye
+body <path d="M1.5 8S3.8 3.5 8 3.5S14.5 8 14.5 8S12.2 12.5 8 12.5S1.5 8 1.5 8z"/>
+detail <circle cx="8" cy="8" r="1.9"/>
+
+= eye-off
+body <path d="M1.5 8S3.8 3.5 8 3.5S14.5 8 14.5 8S12.2 12.5 8 12.5S1.5 8 1.5 8z"/>
+detail <circle cx="8" cy="8" r="1.9"/>
+neg <path d="M2.5 13.5L13.5 2.5"/>
+
+= pop
+dot <circle cx="8" cy="8" r="1.5"/>
+line <path d="M8 2.5v3M8 10.5v3M2.5 8h3M10.5 8h3"/>
+line2 <path d="M4.3 4.3l1.4 1.4M10.3 10.3l1.4 1.4M11.7 4.3l-1.4 1.4M5.7 10.3l-1.4 1.4"/>

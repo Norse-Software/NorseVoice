@@ -1,0 +1,15 @@
+[Unit]
+Description=Norse Voice service (USB microphone control)
+Documentation=https://github.com/Norse-Software/NorseVoice
+# Needs the user session runtime folder for its socket; nothing else.
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/norse-voiced
+Restart=on-failure
+RestartSec=3
+# Runs as the logged-in user. No root, no extra privileges.
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,12 @@
+       |-----handy-ruler------------------------------------------------------|
+norse-voice: norse-voice (control panel for USB microphones)
+norse-voice:
+norse-voice: Norse Voice is a control panel for USB microphones on Linux. It has
+norse-voice: a background service (norse-voiced), a GUI with a tray icon
+norse-voice: (norse-voice) and a command line client (norse-voice-ctl).
+norse-voice:
+norse-voice: A udev rule gives the logged-in user access to supported devices.
+norse-voice: Start "norse-voice" from the menu; the tray icon starts at login.
+norse-voice:
+norse-voice: License: GPL-3.0-or-later
+norse-voice:

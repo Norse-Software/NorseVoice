@@ -1,0 +1,78 @@
+Norse Voice Studio: dry-run plan (nothing is applied)
+
+Objects (18):
+  null-sink    norse_voice.ch.mic                                             channel mic: strip fed by its input stage
+  null-sink    norse_voice.ch.system                                          channel system: programs play into it
+  null-sink    norse_voice.ch.music                                           channel music: programs play into it
+  null-sink    norse_voice.ch.chat                                            channel chat: programs play into it
+  loopback     norse_voice.in.mic > norse_voice.in.mic.out                    channel mic: input stage
+  loopback     norse_voice.bus.stream > norse_voice.out.stream                bus stream: a microphone other programs can pick
+  loopback     norse_voice.bus.monitor > norse_voice.out.monitor              bus monitor: to an output device
+  loopback     norse_voice.bus.chat_mix > norse_voice.out.chat_mix            bus chat_mix: a microphone other programs can pick
+  loopback     norse_voice.send.mic.stream > norse_voice.send.mic.stream.out  send mic -> bus stream
+  loopback     norse_voice.send.system.stream > norse_voice.send.system.stream.out send system -> bus stream
+  loopback     norse_voice.send.music.stream > norse_voice.send.music.stream.out send music -> bus stream
+  loopback     norse_voice.send.chat.stream > norse_voice.send.chat.stream.out send chat -> bus stream
+  loopback     norse_voice.send.system.monitor > norse_voice.send.system.monitor.out send system -> bus monitor
+  loopback     norse_voice.send.music.monitor > norse_voice.send.music.monitor.out send music -> bus monitor
+  loopback     norse_voice.send.chat.monitor > norse_voice.send.chat.monitor.out send chat -> bus monitor
+  loopback     norse_voice.send.mic.chat_mix > norse_voice.send.mic.chat_mix.out send mic -> bus chat_mix
+  loopback     norse_voice.send.system.chat_mix > norse_voice.send.system.chat_mix.out send system -> bus chat_mix
+  loopback     norse_voice.send.music.chat_mix > norse_voice.send.music.chat_mix.out send music -> bus chat_mix
+
+Links (28):
+  @default-source                          -> norse_voice.in.mic                       passive
+  norse_voice.in.mic.out                   -> norse_voice.ch.mic                       passive
+  @programs                                -> norse_voice.ch.system
+  @programs                                -> norse_voice.ch.music
+  @programs                                -> norse_voice.ch.chat
+  norse_voice.out.stream                   -> @consumer                                passive
+  norse_voice.out.monitor                  -> @default-sink                            passive
+  norse_voice.out.chat_mix                 -> @consumer                                passive
+  norse_voice.ch.mic:monitor               -> norse_voice.send.mic.stream              passive
+  norse_voice.send.mic.stream.out          -> norse_voice.bus.stream                   passive
+  norse_voice.ch.system:monitor            -> norse_voice.send.system.stream           passive
+  norse_voice.send.system.stream.out       -> norse_voice.bus.stream                   passive
+  norse_voice.ch.music:monitor             -> norse_voice.send.music.stream            passive
+  norse_voice.send.music.stream.out        -> norse_voice.bus.stream                   passive
+  norse_voice.ch.chat:monitor              -> norse_voice.send.chat.stream             passive
+  norse_voice.send.chat.stream.out         -> norse_voice.bus.stream                   passive
+  norse_voice.ch.system:monitor            -> norse_voice.send.system.monitor          passive
+  norse_voice.send.system.monitor.out      -> norse_voice.bus.monitor                  passive
+  norse_voice.ch.music:monitor             -> norse_voice.send.music.monitor           passive
+  norse_voice.send.music.monitor.out       -> norse_voice.bus.monitor                  passive
+  norse_voice.ch.chat:monitor              -> norse_voice.send.chat.monitor            passive
+  norse_voice.send.chat.monitor.out        -> norse_voice.bus.monitor                  passive
+  norse_voice.ch.mic:monitor               -> norse_voice.send.mic.chat_mix            passive
+  norse_voice.send.mic.chat_mix.out        -> norse_voice.bus.chat_mix                 passive
+  norse_voice.ch.system:monitor            -> norse_voice.send.system.chat_mix         passive
+  norse_voice.send.system.chat_mix.out     -> norse_voice.bus.chat_mix                 passive
+  norse_voice.ch.music:monitor             -> norse_voice.send.music.chat_mix          passive
+  norse_voice.send.music.chat_mix.out      -> norse_voice.bus.chat_mix                 passive
+
+Levels (set by the service at runtime):
+  norse_voice.ch.mic                       volume 1.0000  mute false  channel mic gain +0.0 dB
+  norse_voice.ch.system                    volume 1.0000  mute false  channel system gain +0.0 dB
+  norse_voice.ch.music                     volume 1.0000  mute false  channel music gain +0.0 dB
+  norse_voice.ch.chat                      volume 1.0000  mute false  channel chat gain +0.0 dB
+  norse_voice.send.mic.stream.out          volume 1.0000  mute false  send mic -> stream +0.0 dB
+  norse_voice.send.system.stream.out       volume 1.0000  mute false  send system -> stream +0.0 dB
+  norse_voice.send.music.stream.out        volume 1.0000  mute false  send music -> stream +0.0 dB
+  norse_voice.send.chat.stream.out         volume 1.0000  mute false  send chat -> stream +0.0 dB
+  norse_voice.send.system.monitor.out      volume 1.0000  mute false  send system -> monitor +0.0 dB
+  norse_voice.send.music.monitor.out       volume 1.0000  mute false  send music -> monitor +0.0 dB
+  norse_voice.send.chat.monitor.out        volume 1.0000  mute false  send chat -> monitor +0.0 dB
+  norse_voice.send.mic.chat_mix.out        volume 1.0000  mute false  send mic -> chat_mix +0.0 dB
+  norse_voice.send.system.chat_mix.out     volume 1.0000  mute false  send system -> chat_mix +0.0 dB
+  norse_voice.send.music.chat_mix.out      volume 1.0000  mute false  send music -> chat_mix +0.0 dB
+
+What programs see:
+  output "Norse Voice System": desktop sound plays here
+  output "Norse Voice Music": pick as the output in the music player
+  output "Norse Voice Chat": pick as the speaker in the chat program
+  input  "Norse Voice Stream": pick as the input in OBS or a recorder
+  input  "Norse Voice Chat Mix": pick as the microphone in the chat program
+
+Warnings:
+  channel mic follows the default input; never make a Norse Voice input the default while it does
+  bus monitor follows the default output; never make a Norse Voice output the default while it does

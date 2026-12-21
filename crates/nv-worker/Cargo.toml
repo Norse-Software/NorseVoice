@@ -1,0 +1,48 @@
+[package]
+name = "nv-worker"
+description = "Norse Voice: the processing worker (norse-voice-enhance) that runs Enhance, transcription and model downloads for the service in its own sandboxed process"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "norse-voice-enhance"
+path = "src/main.rs"
+
+[features]
+# CPU only by default, so the workspace builds without a GPU SDK.
+default = []
+# Transcription on a GPU through Vulkan (D17.32: Vulkan first). Packages build the worker with
+# `--features vulkan` (build: Vulkan headers and glslc; run: the Vulkan loader libvulkan.so.1,
+# a package dependency of the worker only). Without a GPU or a Vulkan driver the probe finds
+# none and every job runs on the CPU.
+vulkan = ["nv-speech/vulkan"]
+
+[dependencies]
+nv-ipc.workspace = true
+# "Apply voice effect…" (VX7): the voice chain, the effects and the WAV writer of the recorder.
+nv-dsp.workspace = true
+nv-record.workspace = true
+nv-enhance.workspace = true
+nv-speech.workspace = true
+# The worker is the one program that downloads models (from the fixed list only).
+nv-models = { workspace = true, features = ["download"] }
+serde.workspace = true
+serde_json.workspace = true
+# Landlock (Linux 5.13+): the worker may read only the system folders, the take and the models,
+# write only its scratch folder (or the models folder for a download), and open TCP connections
+# only for a download (port 443). Safe API over the syscalls. Licences: MIT OR Apache-2.0.
+landlock = "0.4"
+# The parent-death signal (the worker dies with the service), without unsafe code of our own.
+rustix = { version = "1", default-features = false, features = ["std", "process"] }
+
+[dev-dependencies]
+nv-models = { workspace = true, features = ["download", "test-support"] }
+hound = "3"
+tempfile = "3"
+
+[lints]
+workspace = true

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Norse Voice tray icon, symbolic (single colour, recolored by the desktop). Own artwork. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <rect x="5.75" y="1" width="4.5" height="8.5" rx="2.25" fill="#bebebe"/>
+  <g fill="none" stroke="#bebebe" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.4 7.2V8.2A4.6 4.6 0 0 0 12.6 8.2V7.2"/>
+    <path d="M8 12.8V14.4"/>
+    <path d="M5.8 14.4H10.2"/>
+  </g>
+</svg>

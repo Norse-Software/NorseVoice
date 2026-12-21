@@ -1,0 +1,26 @@
+# Vendored copy of Norse RustGuard (D35, D43): see VENDORED.md. Only this manifest differs from the
+# source: no workspace inheritance, no readme, no dev-dependencies (the source's tests are not copied).
+[package]
+name = "norse-rustguard"
+description = "A caretaker that lives inside your Rust program: it switches off features that fail and keeps resource use under control."
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT OR Apache-2.0"
+authors = ["Norse Software"]
+publish = false
+
+[lib]
+# The doc examples write to temporary folders and take long; the source repository runs them.
+doctest = false
+
+[lints.rust]
+unsafe_code = "forbid"
+# The source's optional integrations (`tracing`, `log`, `clap`) need crates we do not vendor; their
+# `cfg(feature = ...)` lines stay in the copied source, switched off.
+unexpected_cfgs = "allow"
+
+[features]
+default = []
+# Test kit for `[dev-dependencies]`: fake system, manual clock, records in memory.
+testkit = []

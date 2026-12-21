@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <title>USB Condenser Microphone</title>
+  <desc>Unbranded studio illustration of a side-address USB condenser microphone with a mesh head inside a wrap-around frame, two side dials and a headphone socket, on a small tripod stand.</desc>
+  <defs>
+    <radialGradient id="studio-aura" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#B49BFF" stop-opacity="0.16"/>
+      <stop offset="46%" stop-color="#7A4FD0" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#14213d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06070b" stop-opacity="0.56"/>
+      <stop offset="60%" stop-color="#0a0c12" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0a0c12" stop-opacity="0"/>
+    </radialGradient>
+    <!-- round parts: lit from the upper left, a violet rim on the right -->
+    <linearGradient id="cyl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#14161d"/>
+      <stop offset="22%" stop-color="#3a4050"/>
+      <stop offset="40%" stop-color="#262a35"/>
+      <stop offset="82%" stop-color="#121419"/>
+      <stop offset="96%" stop-color="#2a2540"/>
+      <stop offset="100%" stop-color="#4a3c7a"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#454b5c"/>
+      <stop offset="30%" stop-color="#22252f"/>
+      <stop offset="100%" stop-color="#0f1116"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B49BFF" stop-opacity="0.6"/>
+      <stop offset="10%" stop-color="#B49BFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="head" cx="40%" cy="32%" r="75%">
+      <stop offset="0%" stop-color="#2c303c"/>
+      <stop offset="55%" stop-color="#16181f"/>
+      <stop offset="100%" stop-color="#0a0b0f"/>
+    </radialGradient>
+    <radialGradient id="capsule" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#000" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <!-- fine mesh: a square grid of small holes -->
+    <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse">
+      <rect width="5" height="5" fill="#1b1e27"/>
+      <circle cx="2.5" cy="2.5" r="1.35" fill="#07080b"/>
+    </pattern>
+    <linearGradient id="mesh-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9aa3c0" stop-opacity="0.16"/>
+      <stop offset="45%" stop-color="#9aa3c0" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.35"/>
+    </linearGradient>
+    <radialGradient id="knob" cx="38%" cy="34%" r="70%">
+      <stop offset="0%" stop-color="#4a5062"/>
+      <stop offset="60%" stop-color="#1a1d25"/>
+      <stop offset="100%" stop-color="#0c0d11"/>
+    </radialGradient>
+    <linearGradient id="leg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a2e3a"/>
+      <stop offset="100%" stop-color="#101217"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e9cf8a"/>
+      <stop offset="100%" stop-color="#8a6a2a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#studio-aura)"/>
+  <ellipse cx="410" cy="548" rx="190" ry="26" fill="url(#floor-shadow)"/>
+
+  <!-- cable from the base, out to the right -->
+  <path d="M 396 462 C 392 520, 470 540, 560 532 S 700 520, 760 548" fill="none" stroke="#0b0c10" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 396 462 C 392 520, 470 540, 560 532 S 700 520, 760 548" fill="none" stroke="#3a4050" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- tripod: back leg, then the two front legs -->
+  <path d="M 404 468 L 470 520 L 478 516 L 412 462 Z" fill="#0d0f14"/>
+  <path d="M 396 470 L 300 552 L 286 552 L 290 543 L 386 462 Z" fill="url(#leg)" stroke="#060709" stroke-width="2"/>
+  <path d="M 410 470 L 520 562 L 534 560 L 530 551 L 420 462 Z" fill="url(#leg)" stroke="#060709" stroke-width="2"/>
+  <ellipse cx="404" cy="466" rx="26" ry="12" fill="url(#cyl)" stroke="#060709" stroke-width="2"/>
+
+  <!-- knurled ring at the foot of the body -->
+  <rect x="354" y="418" width="96" height="40" rx="8" fill="url(#cyl)" stroke="#060709" stroke-width="2"/>
+  <g stroke="#000" stroke-opacity="0.45" stroke-width="2">
+    <line x1="364" y1="422" x2="364" y2="454"/><line x1="374" y1="422" x2="374" y2="454"/>
+    <line x1="384" y1="422" x2="384" y2="454"/><line x1="394" y1="422" x2="394" y2="454"/>
+    <line x1="404" y1="422" x2="404" y2="454"/><line x1="414" y1="422" x2="414" y2="454"/>
+    <line x1="424" y1="422" x2="424" y2="454"/><line x1="434" y1="422" x2="434" y2="454"/>
+    <line x1="444" y1="422" x2="444" y2="454"/>
+  </g>
+
+  <!-- lower body: a cylinder -->
+  <rect x="358" y="290" width="88" height="132" rx="6" fill="url(#cyl)" stroke="#060709" stroke-width="2"/>
+
+  <!-- the frame's lower arm on the left, with its open window -->
+  <path d="M 318 250 L 318 400 Q 318 428 346 432 L 362 432 L 362 410 L 342 410 L 342 280 Z" fill="url(#frame)" stroke="#060709" stroke-width="2"/>
+  <path d="M 328 300 L 334 300 L 334 396 L 328 396 Z" fill="#06070a" fill-opacity="0.8"/>
+
+  <!-- the mesh head -->
+  <path d="M 336 96 Q 336 66 368 62 L 436 62 Q 468 66 468 96 L 468 292 Q 468 304 456 304 L 348 304 Q 336 304 336 292 Z" fill="url(#mesh)"/>
+  <ellipse cx="402" cy="176" rx="50" ry="72" fill="url(#capsule)"/>
+  <path d="M 336 96 Q 336 66 368 62 L 436 62 Q 468 66 468 96 L 468 292 Q 468 304 456 304 L 348 304 Q 336 304 336 292 Z" fill="url(#mesh-light)"/>
+
+  <!-- the wrap-around frame over the top and both sides of the head -->
+  <path d="M 322 300 L 322 92 Q 322 46 370 46 L 434 46 Q 482 46 482 92 L 482 300 L 468 300 L 468 96 Q 468 66 436 62 L 368 62 Q 336 66 336 96 L 336 300 Z" fill="url(#frame)" stroke="#060709" stroke-width="2"/>
+  <path d="M 322 92 Q 322 46 370 46 L 434 46 Q 482 46 482 92" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  <path d="M 482 120 L 482 300" stroke="#7A4FD0" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="322" y="296" width="160" height="12" rx="4" fill="#101217" stroke="#060709" stroke-width="2"/>
+
+  <!-- upper dial with its dot scale (mix) -->
+  <g fill="#8a90a8" fill-opacity="0.55">
+    <circle cx="414" cy="316" r="1.6"/><circle cx="424" cy="312" r="1.6"/><circle cx="434" cy="311" r="1.6"/>
+    <circle cx="444" cy="314" r="1.6"/><circle cx="410" cy="327" r="1.6"/>
+  </g>
+  <circle cx="430" cy="334" r="14" fill="url(#knob)" stroke="#060709" stroke-width="2"/>
+  <line x1="430" y1="334" x2="424" y2="323" stroke="#c9cfe0" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- lower dial with its dot scale (headphone level) -->
+  <g fill="#8a90a8" fill-opacity="0.55">
+    <circle cx="414" cy="364" r="1.6"/><circle cx="424" cy="360" r="1.6"/><circle cx="434" cy="359" r="1.6"/>
+    <circle cx="444" cy="362" r="1.6"/><circle cx="410" cy="375" r="1.6"/>
+  </g>
+  <circle cx="430" cy="382" r="14" fill="url(#knob)" stroke="#060709" stroke-width="2"/>
+  <line x1="430" y1="382" x2="438" y2="371" stroke="#c9cfe0" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- headphone mark and socket -->
+  <path d="M 425 402 Q 425 396 430 396 Q 435 396 435 402" fill="none" stroke="#8a90a8" stroke-opacity="0.7" stroke-width="1.5"/>
+  <rect x="423.5" y="401" width="2.6" height="4" rx="1" fill="#8a90a8" fill-opacity="0.7"/>
+  <rect x="433.9" y="401" width="2.6" height="4" rx="1" fill="#8a90a8" fill-opacity="0.7"/>
+  <circle cx="430" cy="413" r="5.5" fill="url(#gold)"/>
+  <circle cx="430" cy="413" r="3" fill="#050608"/>
+</svg>

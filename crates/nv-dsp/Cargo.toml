@@ -1,0 +1,29 @@
+[package]
+name = "nv-dsp"
+description = "Norse Voice: meters (peak, RMS, LUFS), the voice channel strip (high-pass, Pop guard, noise reduction, gate, compressor, de-esser, Voice EQ, Body, Shine, mix limiter), voice presets, voice effects and parameter metadata, pure Rust"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+# EBU R128 / ITU-R BS.1770 loudness and true peak. Licence: MIT.
+ebur128 = "0.1.11"
+# Pure Rust port of RNNoise. Licence: BSD-3-Clause. The default features build a command-line
+# tool (clap, hound, anyhow); the library needs none of them.
+nnnoiseless = { version = "0.5.2", default-features = false }
+# Real FFT for the band-gain noise reduction. Already built as a dependency of nnnoiseless.
+# Licence: MIT.
+realfft = "3.5"
+# Voice presets and user presets as TOML (research 05, section 5.3). Licences: MIT OR Apache-2.0.
+serde.workspace = true
+toml.workspace = true
+
+[dev-dependencies]
+# Counts heap allocations in the real-time safety tests. Licence: MIT OR Apache-2.0.
+allocation-counter = "0.8.1"
+
+[lints]
+workspace = true

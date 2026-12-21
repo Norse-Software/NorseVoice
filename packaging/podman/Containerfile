@@ -1,0 +1,76 @@
+# Release build environment for Norse Voice: Ubuntu 20.04 (glibc 2.31), so one set of programs
+# runs on Ubuntu 22.04, Debian 12, RHEL 9, Slackware 15.0 and everything newer.
+# See docs/PACKAGING.md.
+#
+# Ubuntu 20.04 is too old for some of the tools the build needs, so the image brings its own:
+#   * PipeWire: the headers of 1.0.5 and, to link against, a libpipewire built from 0.3.43
+#     (Slackware 15.0 has 0.3.44). Linking against the old library is a check in itself: the
+#     engine cannot use a function that an old distribution does not have.
+#   * glslc (shaderc) and the Vulkan headers, for whisper.cpp's GPU part.
+#   * CMake and Meson, as pinned Python wheels.
+# Every source is pinned to a git commit, so the content cannot change behind a tag. None of it
+# ends up in the packages except inlined header code (all MIT or Apache-2.0).
+
+FROM docker.io/library/ubuntu:20.04 AS tools
+
+ARG PIPEWIRE_HEADERS=a2287be601710eea0d073261223ec34b92384c8a
+ARG PIPEWIRE_LIB=07724b7aefa8a23a016727b53f4e426ecd63d248
+ARG VULKAN_HEADERS=217e93c664ec6704ec2d8c36fa116c1a4a1e2d40
+ARG SHADERC=e6edd6d48fa5bdd9d176794c6810fae7f8e938e1
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      gcc-10 g++-10 make pkg-config ca-certificates git python3 python3-venv libdbus-1-dev \
+ && rm -rf /var/lib/apt/lists/* \
+ && update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 10 \
+      --slave /usr/bin/g++ g++ /usr/bin/g++-10 \
+ && ln -s gcc /usr/bin/cc && ln -s g++ /usr/bin/c++
+COPY fetch.sh pipewire.sh /tools/
+RUN python3 -m venv /opt/tools \
+ && /opt/tools/bin/pip install --no-cache-dir --disable-pip-version-check \
+      cmake==3.28.4 meson==0.61.5 ninja==1.11.1
+ENV PATH=/opt/tools/bin:$PATH
+RUN sh /tools/pipewire.sh "$PIPEWIRE_HEADERS" "$PIPEWIRE_LIB" /opt/pipewire
+RUN sh /tools/fetch.sh https://github.com/KhronosGroup/Vulkan-Headers "$VULKAN_HEADERS" /tmp/vk \
+ && cp -r /tmp/vk/include /opt/vulkan-include && rm -rf /tmp/vk
+RUN sh /tools/fetch.sh https://github.com/google/shaderc "$SHADERC" /tmp/shaderc \
+ && cd /tmp/shaderc && python3 utils/git-sync-deps \
+ && cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DSHADERC_SKIP_TESTS=ON \
+      -DSHADERC_SKIP_EXAMPLES=ON -DSHADERC_SKIP_COPYRIGHT_CHECK=ON \
+ && ninja -C build -j4 glslc_exe && install -D -s build/glslc/glslc /opt/glslc \
+ && cd / && rm -rf /tmp/shaderc
+
+FROM docker.io/library/ubuntu:20.04
+
+ARG RUST_VERSION=1.100.1
+ENV DEBIAN_FRONTEND=noninteractive \
+    RUSTUP_HOME=/opt/rustup \
+    CARGO_HOME=/cache/cargo \
+    PKG_CONFIG_PATH=/opt/pipewire/lib/pkgconfig \
+    PATH=/opt/tools/bin:/opt/cargo-home/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      gcc-10 g++-10 make pkg-config ca-certificates curl git python3 \
+      libwayland-dev libxkbcommon-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev \
+      libgl1-mesa-dev libegl1-mesa-dev libfontconfig1-dev \
+      libudev-dev libasound2-dev libvulkan-dev clang-12 libclang-12-dev \
+      dpkg-dev rpm cpio file xz-utils zstd \
+ && rm -rf /var/lib/apt/lists/* \
+ && update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 10 \
+      --slave /usr/bin/g++ g++ /usr/bin/g++-10 \
+ && ln -sf gcc /usr/bin/cc && ln -sf g++ /usr/bin/c++
+
+COPY --from=tools /opt/tools /opt/tools
+COPY --from=tools /opt/pipewire /opt/pipewire
+COPY --from=tools /opt/glslc /usr/local/bin/glslc
+# In front of the 1.2 headers of Ubuntu 20.04 (/usr/local/include is searched first).
+COPY --from=tools /opt/vulkan-include /usr/local/include
+
+# The toolchain lives in the image (RUSTUP_HOME); the cargo registry lives in a cache mount at
+# /cache/cargo at run time. The rustup proxies are installed under /opt/cargo-home.
+RUN CARGO_HOME=/opt/cargo-home sh -c \
+      'curl --proto "=https" --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path \
+         --profile minimal --default-toolchain "$0"' "${RUST_VERSION}" \
+ && chmod -R a+rX /opt/rustup /opt/cargo-home
+
+WORKDIR /src

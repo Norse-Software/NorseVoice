@@ -1,0 +1,15 @@
+Norse Voice Studio: remove plan
+
+1. Delete $XDG_CONFIG_HOME/pipewire/pipewire.conf.d/norse-voice-studio.conf
+2. Restart PipeWire (systemctl --user restart pipewire), or log out and in.
+
+Every node named norse_voice.* is then gone. Nothing else was changed.
+---
+Norse Voice Studio: remove plan
+
+Nothing to do: $XDG_CONFIG_HOME/pipewire/pipewire.conf.d/norse-voice-studio.conf does not exist.
+---
+Norse Voice Studio: remove plan
+
+$XDG_CONFIG_HOME/pipewire/pipewire.conf.d/norse-voice-studio.conf was not written by Norse Voice (the first line is not ours), so it is left alone. Remove it yourself if you want to.
+---

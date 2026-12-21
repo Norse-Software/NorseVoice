@@ -1,0 +1,33 @@
+name: A new microphone or firmware version
+description: Your microphone is not supported, or its firmware is one we have not seen
+labels: ["microphone"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never attach raw USB captures**: they can contain your serial number and the maker's firmware.
+        `docs/CAPTURING.md` shows how to record and what to share instead.
+  - type: input
+    id: device
+    attributes:
+      label: Microphone and firmware version
+    validations:
+      required: true
+  - type: input
+    id: usbid
+    attributes:
+      label: USB id
+      description: "The `1234:abcd` part of its line in `lsusb`, nothing more."
+  - type: dropdown
+    id: captures
+    attributes:
+      label: Can you record USB traffic from the maker's app on Windows?
+      options:
+        - "Yes, and I have findings to share"
+        - "Yes, but I need help"
+        - "No"
+  - type: textarea
+    id: findings
+    attributes:
+      label: Findings (optional)
+      description: For each setting, the register, the layout of the bytes and the range you saw.

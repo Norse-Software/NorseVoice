@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <title>Dynamic Broadcast Microphone</title>
+  <desc>Unbranded studio illustration of an end-address dynamic microphone with a foam front, a slotted body over foam, a side yoke with a large thumb knob, and a rear control wheel with a status light.</desc>
+  <defs>
+    <radialGradient id="studio-aura" cx="48%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#B49BFF" stop-opacity="0.16"/>
+      <stop offset="46%" stop-color="#7A4FD0" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#14213d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06070b" stop-opacity="0.56"/>
+      <stop offset="60%" stop-color="#0a0c12" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0a0c12" stop-opacity="0"/>
+    </radialGradient>
+    <!-- the body: lit from above, a violet rim at the top edge -->
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#454b5c"/>
+      <stop offset="10%" stop-color="#2c303c"/>
+      <stop offset="34%" stop-color="#1d2029"/>
+      <stop offset="70%" stop-color="#14161d"/>
+      <stop offset="92%" stop-color="#0f1116"/>
+      <stop offset="100%" stop-color="#232838"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B49BFF" stop-opacity="0.55"/>
+      <stop offset="8%" stop-color="#B49BFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#B49BFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="slot-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#000000" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.35"/>
+    </linearGradient>
+    <radialGradient id="foam-face" cx="42%" cy="36%" r="70%">
+      <stop offset="0%" stop-color="#2f3340"/>
+      <stop offset="55%" stop-color="#1a1c24"/>
+      <stop offset="100%" stop-color="#0c0d12"/>
+    </radialGradient>
+    <linearGradient id="foam-side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#353a48"/>
+      <stop offset="40%" stop-color="#1c1f28"/>
+      <stop offset="100%" stop-color="#0d0f14"/>
+    </linearGradient>
+    <!-- foam grain: small dark and light specks -->
+    <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#000" fill-opacity="0.45"/>
+      <circle cx="6.5" cy="4" r="0.7" fill="#8a90a8" fill-opacity="0.18"/>
+      <circle cx="4" cy="7.2" r="0.8" fill="#000" fill-opacity="0.35"/>
+      <circle cx="8" cy="8" r="0.5" fill="#8a90a8" fill-opacity="0.14"/>
+    </pattern>
+    <linearGradient id="yoke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3a4050"/>
+      <stop offset="35%" stop-color="#22262f"/>
+      <stop offset="100%" stop-color="#121419"/>
+    </linearGradient>
+    <radialGradient id="knob" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#4a5062"/>
+      <stop offset="55%" stop-color="#22252e"/>
+      <stop offset="100%" stop-color="#101217"/>
+    </radialGradient>
+    <radialGradient id="brass" cx="38%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#f4dc9a"/>
+      <stop offset="60%" stop-color="#c9a24a"/>
+      <stop offset="100%" stop-color="#8a6a26"/>
+    </radialGradient>
+    <linearGradient id="mount" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2a2e39"/>
+      <stop offset="40%" stop-color="#454b5c"/>
+      <stop offset="100%" stop-color="#15171d"/>
+    </linearGradient>
+    <radialGradient id="led" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d9ffe6"/>
+      <stop offset="40%" stop-color="#5BE38A"/>
+      <stop offset="100%" stop-color="#5BE38A" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="body-clip">
+      <rect x="-150" y="-64" width="330" height="128"/>
+    </clipPath>
+  </defs>
+
+  <!-- studio light and floor -->
+  <ellipse cx="400" cy="290" rx="330" ry="250" fill="url(#studio-aura)"/>
+  <ellipse cx="420" cy="500" rx="190" ry="24" fill="url(#floor-shadow)"/>
+  <ellipse cx="420" cy="500" rx="78" ry="10" fill="#06070b" fill-opacity="0.45"/>
+
+  <!-- cable from the rear, down to the floor -->
+  <path d="M 588 276 C 640 330, 652 420, 612 470 S 540 505, 500 506" fill="none" stroke="#0b0c10" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 588 276 C 640 330, 652 420, 612 470" fill="none" stroke="#3a3f4e" stroke-width="1.4" stroke-opacity="0.7"/>
+
+  <!-- far arm of the yoke, behind the body -->
+  <path d="M 430 266 C 420 330, 432 380, 452 400" fill="none" stroke="#0e1014" stroke-width="24" stroke-linecap="round"/>
+
+  <!-- the microphone, drawn level and tilted as one -->
+  <g transform="translate(395 262) rotate(-13)">
+    <!-- rear step and control wheel -->
+    <rect x="176" y="-56" width="30" height="112" rx="8" fill="url(#body)"/>
+    <ellipse cx="206" cy="0" rx="16" ry="56" fill="#16181f"/>
+    <ellipse cx="206" cy="0" rx="12" ry="47" fill="#20232c" stroke="#3a3f4e" stroke-width="1"/>
+    <g stroke="#3a3f4e" stroke-width="1.2" stroke-opacity="0.9">
+      <line x1="200" y1="-40" x2="204" y2="-40"/><line x1="197" y1="-28" x2="203" y2="-28"/>
+      <line x1="196" y1="-14" x2="202" y2="-14"/><line x1="196" y1="0" x2="202" y2="0"/>
+      <line x1="196" y1="14" x2="202" y2="14"/><line x1="197" y1="28" x2="203" y2="28"/>
+      <line x1="200" y1="40" x2="204" y2="40"/>
+    </g>
+    <!-- status light at the rear rim (green: listening) -->
+    <ellipse cx="208" cy="-30" rx="13" ry="13" fill="url(#led)"/>
+    <ellipse cx="207" cy="-30" rx="2.6" ry="3.4" fill="#e9fff0"/>
+
+    <!-- body -->
+    <rect x="-150" y="-64" width="330" height="128" fill="url(#body)"/>
+    <rect x="-150" y="-64" width="330" height="128" fill="url(#rim)"/>
+    <g clip-path="url(#body-clip)">
+      <!-- two rows of three long windows over the foam -->
+      <g>
+        <rect x="-128" y="-52" width="76" height="40" rx="16" fill="url(#foam-side)"/>
+        <rect x="-38" y="-52" width="76" height="40" rx="16" fill="url(#foam-side)"/>
+        <rect x="52" y="-52" width="66" height="40" rx="16" fill="url(#foam-side)"/>
+        <rect x="-128" y="12" width="76" height="40" rx="16" fill="url(#foam-side)"/>
+        <rect x="-38" y="12" width="76" height="40" rx="16" fill="url(#foam-side)"/>
+        <rect x="52" y="12" width="66" height="40" rx="16" fill="url(#foam-side)"/>
+      </g>
+      <g fill="url(#grain)">
+        <rect x="-128" y="-52" width="76" height="40" rx="16"/>
+        <rect x="-38" y="-52" width="76" height="40" rx="16"/>
+        <rect x="52" y="-52" width="66" height="40" rx="16"/>
+        <rect x="-128" y="12" width="76" height="40" rx="16"/>
+        <rect x="-38" y="12" width="76" height="40" rx="16"/>
+        <rect x="52" y="12" width="66" height="40" rx="16"/>
+      </g>
+      <g fill="url(#slot-shade)">
+        <rect x="-128" y="-52" width="76" height="40" rx="16"/>
+        <rect x="-38" y="-52" width="76" height="40" rx="16"/>
+        <rect x="52" y="-52" width="66" height="40" rx="16"/>
+        <rect x="-128" y="12" width="76" height="40" rx="16"/>
+        <rect x="-38" y="12" width="76" height="40" rx="16"/>
+        <rect x="52" y="12" width="66" height="40" rx="16"/>
+      </g>
+      <!-- bevel light on the window edges -->
+      <g fill="none" stroke="#5a6176" stroke-width="1.1" stroke-opacity="0.55">
+        <path d="M -112 12 h 44"/><path d="M -22 12 h 44"/><path d="M 68 12 h 34"/>
+        <path d="M -112 -52 h 44"/><path d="M -22 -52 h 44"/><path d="M 68 -52 h 34"/>
+      </g>
+      <!-- centre spine -->
+      <rect x="-150" y="-4" width="330" height="8" fill="#2a2e3a" fill-opacity="0.55"/>
+    </g>
+    <!-- solid rear collar where the yoke sits -->
+    <rect x="128" y="-64" width="52" height="128" fill="url(#body)"/>
+    <rect x="128" y="-64" width="52" height="128" fill="url(#rim)"/>
+    <line x1="128" y1="-64" x2="128" y2="64" stroke="#0b0c10" stroke-width="2"/>
+
+    <!-- foam front: a rounded cap over the end -->
+    <path d="M -150 -64 L -186 -64 C -214 -64, -226 -40, -226 0 C -226 40, -214 64, -186 64 L -150 64 Z" fill="url(#foam-side)"/>
+    <path d="M -150 -64 L -186 -64 C -214 -64, -226 -40, -226 0 C -226 40, -214 64, -186 64 L -150 64 Z" fill="url(#grain)"/>
+    <ellipse cx="-212" cy="0" rx="24" ry="62" fill="url(#foam-face)"/>
+    <ellipse cx="-212" cy="0" rx="24" ry="62" fill="url(#grain)"/>
+    <line x1="-150" y1="-64" x2="-150" y2="64" stroke="#0b0c10" stroke-width="2.2"/>
+    <path d="M -186 -64 L -150 -64" stroke="#B49BFF" stroke-opacity="0.35" stroke-width="1.6"/>
+  </g>
+
+  <!-- near arm of the yoke: from the knob down to the swivel -->
+  <path d="M 528 262 C 540 320, 520 372, 470 398" fill="none" stroke="url(#yoke)" stroke-width="28" stroke-linecap="round"/>
+  <path d="M 517 270 C 526 322, 512 362, 472 388" fill="none" stroke="#5a6176" stroke-width="1.4" stroke-opacity="0.6"/>
+  <!-- the far arm meets the near arm under the body -->
+  <path d="M 452 400 L 470 398" stroke="#1a1d24" stroke-width="22" stroke-linecap="round"/>
+
+  <!-- swivel and stand stub -->
+  <rect x="440" y="404" width="44" height="40" rx="6" fill="url(#mount)"/>
+  <ellipse cx="462" cy="404" rx="22" ry="7" fill="#4a5062"/>
+  <ellipse cx="462" cy="444" rx="22" ry="7" fill="#15171d"/>
+  <rect x="446" y="420" width="32" height="3" fill="#0b0c10" fill-opacity="0.6"/>
+
+  <!-- the big thumb knob with its brass centre -->
+  <circle cx="528" cy="262" r="38" fill="#0d0f13"/>
+  <circle cx="528" cy="260" r="35" fill="url(#knob)"/>
+  <circle cx="528" cy="260" r="35" fill="none" stroke="#B49BFF" stroke-opacity="0.25" stroke-width="1.4"/>
+  <circle cx="528" cy="260" r="24" fill="none" stroke="#0b0c10" stroke-opacity="0.6" stroke-width="2"/>
+  <circle cx="528" cy="260" r="7.5" fill="url(#brass)"/>
+</svg>

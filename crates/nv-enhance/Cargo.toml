@@ -1,0 +1,40 @@
+[package]
+name = "nv-enhance"
+description = "Norse Voice: offline voice enhancement (Enhance) with DeepFilterNet3 through tract, chunked, cancellable and blendable, pure Rust"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+# Parts of libDF (DeepFilterNet's Rust crate, MIT OR Apache-2.0) are copied into src/df/
+# (D17.32, D35: a copy, not a dependency). See LICENSE-libDF.
+
+[dependencies]
+# The DeepFilterNet3 pins (lean catalogue, no HTTP), re-exported from `model`.
+nv-models.workspace = true
+# ONNX inference in pure Rust (CPU), used to run the DeepFilterNet3 graphs. Licences: MIT OR
+# Apache-2.0, both GPL-3.0-compatible. No C++ runtime and no system libraries.
+tract-onnx = "0.23"
+# Turns the streaming DF3 graphs into one-frame-at-a-time ("pulsed") models, as libDF does.
+# Licences: MIT OR Apache-2.0.
+tract-pulse = "0.23"
+# Real FFT for the STFT copied from libDF. Licences: MIT OR Apache-2.0.
+realfft = "3.5"
+# Complex numbers for the spectra. Licences: MIT OR Apache-2.0.
+num-complex = "0.4"
+# Reads the official model archive (DeepFilterNet3_onnx.tar.gz). flate2 uses the pure-Rust
+# miniz_oxide backend by default. Licences: MIT OR Apache-2.0 (both crates).
+flate2 = "1"
+tar = { version = "0.4", default-features = false }
+# SHA-256 of the model archive, checked against the pins in `model.rs`. Licences: MIT OR
+# Apache-2.0.
+sha2 = "0.11"
+
+[dev-dependencies]
+# Reads and writes test WAV files. Licence: Apache-2.0 (GPL-3.0-compatible).
+hound = "3"
+
+[lints]
+workspace = true

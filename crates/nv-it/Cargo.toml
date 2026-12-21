@@ -1,0 +1,31 @@
+[package]
+name = "nv-it"
+description = "Norse Voice: integration tests that run the real binaries (service, CLI, MCP server)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+
+[dev-dependencies]
+serde_json.workspace = true
+nv-ipc.workspace = true
+nv-core.workspace = true
+nv-record.workspace = true
+nv-dsp.workspace = true
+nv-clean.workspace = true
+nv-export.workspace = true
+# What the player renders, next to what is exported.
+nv-audio.workspace = true
+# Reads the recorded WAV files back in tests. Apache-2.0 (GPL-3.0-compatible).
+hound = "3"
+# A fake notification server on a private bus. Already used by nv-app; MIT, GPL-compatible.
+zbus = { version = "5", default-features = false, features = ["blocking-api", "async-io"] }
+# Fixed-list model catalog and test-only 127.0.0.1 download server for E2E verification.
+nv-models = { workspace = true, features = ["download", "test-support"] }
+
+[lints]
+workspace = true

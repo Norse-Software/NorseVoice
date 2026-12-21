@@ -1,0 +1,88 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/nv-core",
+    "crates/nv-guard",
+    "crates/nv-drivers",
+    "crates/nv-sim",
+    "crates/nv-profile",
+    "crates/nv-ipc",
+    "crates/nv-cli",
+    "crates/nv-look",
+    "crates/nv-app",
+    "crates/nv-daemon",
+    "crates/nv-re",
+    "crates/nv-mcp",
+    "crates/nv-keys",
+    "crates/nv-studio",
+    "crates/nv-it",
+    # D17: the audio engine and its parts.
+    "crates/nv-dsp",
+    "crates/nv-record",
+    "crates/nv-clean",
+    "crates/nv-export",
+    "crates/nv-audio",
+    "crates/nv-script",
+    "crates/nv-soundboard",
+    # D17b: speech recognition core (T2).
+    "crates/nv-speech",
+    # D17.28/D17.32: offline Enhance (DeepFilterNet3 through tract), and later the GPU worker.
+    "crates/nv-enhance",
+    # D17.32: the model manager (fixed list, pinned SHA-256, download, import, delete).
+    "crates/nv-models",
+    # D17.32: the processing worker norse-voice-enhance (Enhance, transcription, downloads; E1).
+    "crates/nv-worker",
+    # D17.59: the update check, and the root helper that installs a signed package.
+    "crates/nv-update",
+    # D4: Norse RustGuard, a copy (see vendor/norse-rustguard/VENDORED.md).
+    "vendor/norse-rustguard",
+]
+
+[workspace.package]
+version = "26.12.1-alpha"
+edition = "2024"
+rust-version = "1.95"
+license = "GPL-3.0-or-later"
+authors = ["Norse Software"]
+publish = false
+
+[workspace.dependencies]
+nv-core = { path = "crates/nv-core" }
+nv-guard = { path = "crates/nv-guard" }
+nv-drivers = { path = "crates/nv-drivers" }
+nv-sim = { path = "crates/nv-sim" }
+nv-profile = { path = "crates/nv-profile" }
+nv-ipc = { path = "crates/nv-ipc" }
+nv-look = { path = "crates/nv-look" }
+nv-keys = { path = "crates/nv-keys" }
+nv-dsp = { path = "crates/nv-dsp" }
+nv-record = { path = "crates/nv-record" }
+nv-clean = { path = "crates/nv-clean" }
+nv-export = { path = "crates/nv-export" }
+# Without the PipeWire backend: the service only needs the engine protocol. Said here because Rust
+# 1.97 refuses `default-features = false` where a crate uses the workspace dependency.
+nv-audio = { path = "crates/nv-audio", default-features = false }
+nv-script = { path = "crates/nv-script" }
+nv-soundboard = { path = "crates/nv-soundboard" }
+nv-enhance = { path = "crates/nv-enhance" }
+nv-speech = { path = "crates/nv-speech" }
+# The lean model catalogue by default; the worker turns on `download` (HTTP).
+nv-models = { path = "crates/nv-models", default-features = false }
+nv-update = { path = "crates/nv-update" }
+norse-rustguard = { path = "vendor/norse-rustguard" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+eframe = { version = "0.37", default-features = false, features = ["glow", "wayland", "x11", "default_fonts", "accesskit"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = "debuginfo"

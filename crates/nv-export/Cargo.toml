@@ -1,0 +1,33 @@
+[package]
+name = "nv-export"
+description = "Norse Voice: export to WAV, AIFF, CAF, FLAC, ALAC, MP3, Opus, Vorbis (AAC via ffmpeg) with loudness normalisation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+nv-record.workspace = true
+# BSD-3-Clause, pure-Rust port of libFLAC.
+libflac-rs = "0.143"
+# LGPL-3.0, over mp3lame-sys (LAME, LGPL-2+). Decoder feature stays off.
+mp3lame-encoder = { version = "0.3", default-features = false }
+# MIT OR Apache-2.0, libopus (BSD-3-Clause).
+opus = "0.4"
+# BSD-3-Clause, pure-Rust Ogg container.
+ogg = "0.9"
+# BSD-3-Clause, libvorbis built in.
+vorbis_rs = "0.5"
+# Apache-2.0 OR MIT, port of Apple's ALAC (Apache-2.0).
+alac-encoder = "0.3"
+# MIT, port of libebur128.
+ebur128 = "0.1"
+
+[dev-dependencies]
+# MPL-2.0, decoder used by the tests only.
+symphonia = { version = "0.6", features = ["flac", "wav", "aiff", "caf", "mp3", "ogg", "vorbis", "alac", "isomp4", "aac"] }
+
+[lints]
+workspace = true

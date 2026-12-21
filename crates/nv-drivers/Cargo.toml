@@ -1,0 +1,30 @@
+[package]
+name = "nv-drivers"
+description = "Norse Voice: device models, the driver trait, the safety layer, read-only USB detection and the HID transport"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+nv-core.workspace = true
+nv-guard.workspace = true
+# Driver features with a breaker (D4).
+norse-rustguard.workspace = true
+# ReplayTransport reads the fixture JSON written by norse-voice-re.
+serde.workspace = true
+serde_json.workspace = true
+# access(2) and poll(2) through safe wrappers (the workspace forbids unsafe code of our own).
+rustix = { version = "1", default-features = false, features = ["std", "fs", "event"] }
+# Gain on the RØDE microphones is a USB audio control: read and set through the kernel's ALSA
+# control interface (what amixer cget/cset do), with alsa-lib's safe wrappers (`uac::system`).
+alsa = "0.11"
+
+[dev-dependencies]
+norse-rustguard = { workspace = true, features = ["testkit"] }
+tempfile = "3"
+
+[lints]
+workspace = true

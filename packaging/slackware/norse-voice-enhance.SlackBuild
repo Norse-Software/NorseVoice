@@ -1,0 +1,76 @@
+#!/bin/bash
+# SlackBuild for norse-voice-enhance (optional processing worker for Norse Voice).
+#
+# Builds the worker binary (norse-voice-enhance) with Vulkan support (`--features vulkan`).
+# Needs the same as norse-voice.SlackBuild, and builds from the same source archive.
+#
+# Environment: VERSION, BUILD, TAG, TMP, OUTPUT can be overridden.
+
+cd "$(dirname "$0")" || exit 1
+CWD=$(pwd)
+
+PRGNAM=norse-voice-enhance
+VERSION=${VERSION:-26.12.1-alpha}
+PKGVER=${VERSION//-/_}   # "-" separates the fields of a Slackware package name
+SRC=NorseVoice-$VERSION
+BUILD=${BUILD:-1}
+TAG=${TAG:-_SBo}
+PKGTYPE=${PKGTYPE:-txz}
+
+if [ -z "$ARCH" ]; then
+  case "$(uname -m)" in
+    i?86) ARCH=i586 ;;
+    arm*) ARCH=arm ;;
+    *) ARCH=$(uname -m) ;;
+  esac
+fi
+
+if [ "$ARCH" != "x86_64" ]; then
+  echo "$PRGNAM: only x86_64 is supported" >&2
+  exit 1
+fi
+
+TMP=${TMP:-/tmp/SBo}
+PKG=$TMP/package-$PRGNAM
+OUTPUT=${OUTPUT:-/tmp}
+
+set -eu
+
+rm -rf "$PKG"
+mkdir -p "$TMP" "$PKG" "$OUTPUT"
+cd "$TMP"
+rm -rf "$SRC"
+tar xvf "$CWD/$SRC.tar.gz"
+cd "$SRC"
+chown -R root:root .
+find -L . -perm /111 -a \! -perm 755 -a -exec chmod 755 {} \+ -o \
+ \! -perm /111 -a \! -perm 644 -a -exec chmod 644 {} \+
+
+export CARGO_TARGET_DIR="$TMP/$PRGNAM-target"
+CARGO_FLAGS="--release --locked -j${NUMJOBS:-4} -p nv-worker --features vulkan"
+if [ -f vendor-config.toml ] && [ -d vendor-crates ]; then
+  mkdir -p .cargo
+  printf '\n' >> .cargo/config.toml
+  cat vendor-config.toml >> .cargo/config.toml
+  CARGO_FLAGS="$CARGO_FLAGS --offline"
+  sh packaging/ggml-rte-guard.sh vendor-crates
+else
+  export CARGO_HOME="$TMP/$PRGNAM-cargo-home"
+  cargo fetch --locked
+  # shaderc 2026.5 refuses ggml's double include of rte.glsl; see the script.
+  sh packaging/ggml-rte-guard.sh "$CARGO_HOME"
+fi
+# shellcheck disable=SC2086
+cargo build $CARGO_FLAGS
+
+bash packaging/stage.sh "$PKG" --only enhance --bin-dir "$CARGO_TARGET_DIR/release" \
+  --worker-dir /usr/libexec/norse-voice --license-dir "/usr/doc/$PRGNAM-$PKGVER"
+
+find "$PKG" -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
+  | cut -f 1 -d : | xargs strip --strip-unneeded 2>/dev/null || true
+
+mkdir -p "$PKG/install"
+cat "$CWD/slack-desc.enhance" > "$PKG/install/slack-desc"
+
+cd "$PKG"
+/sbin/makepkg -l y -c n "$OUTPUT/$PRGNAM-$PKGVER-$ARCH-$BUILD$TAG.$PKGTYPE"

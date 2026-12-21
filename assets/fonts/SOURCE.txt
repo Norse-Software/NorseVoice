@@ -1,0 +1,14 @@
+Inter 4.1 by The Inter Project Authors, SIL Open Font License 1.1 (see Inter-OFL.txt).
+
+Source: the official release v4.1 of the rsms/inter repository on GitHub, asset Inter-4.1.zip,
+files extras/ttf/Inter-Regular.ttf, Inter-Medium.ttf and Inter-SemiBold.ttf, unchanged.
+
+The release publishes no checksums, so these are from our own download:
+
+9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e  Inter-4.1.zip
+40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82  Inter-Regular.ttf
+97ad806f526e41546d46365bb3a393145f75b7b1568913db74549ad8b8dba872  Inter-Medium.ttf
+78a843fade9d4612a5567302fb595b56976eb5fcebf4fea5a5912d638bafcde3  Inter-SemiBold.ttf
+262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a  Inter-OFL.txt (LICENSE.txt in the zip)
+
+Used by crates/nv-app/src/look_pro.rs (built in with include_bytes!).

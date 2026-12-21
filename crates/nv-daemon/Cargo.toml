@@ -1,0 +1,58 @@
+[package]
+name = "nv-daemon"
+description = "Norse Voice: the service (norse-voiced) that owns the devices and profiles and serves the clients"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "norse-voiced"
+path = "src/main.rs"
+
+[dependencies]
+nv-core.workspace = true
+nv-guard.workspace = true
+nv-drivers.workspace = true
+nv-sim.workspace = true
+nv-profile.workspace = true
+nv-ipc.workspace = true
+nv-record.workspace = true
+nv-clean.workspace = true
+nv-script.workspace = true
+nv-export.workspace = true
+nv-dsp.workspace = true
+nv-soundboard.workspace = true
+# The lean model list (no HTTP, no models' code): the worker process does the work (E1).
+nv-models.workspace = true
+# Only the engine protocol and the fake recipe: without its `pipewire` feature, so the service
+# itself never links libpipewire (the engine is a separate process).
+nv-audio.workspace = true
+norse-rustguard.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+# Changes one key in config.toml and keeps the rest of the file (comments, order) as written.
+toml_edit = { version = "0.25", default-features = false, features = ["parse", "display"] }
+# SIGTERM/SIGINT without unsafe code of our own (the workspace forbids it).
+signal-hook = { version = "0.3", default-features = false, features = ["iterator"] }
+
+# Kernel uevents over a netlink socket; safe wrappers around the syscalls (the workspace forbids
+# unsafe code of our own).
+rustix = { version = "1", default-features = false, features = ["std", "net", "fs", "process"] }
+# D-Bus client for org.freedesktop.login1 sleep inhibitor and PrepareForSleep (D17.29).
+zbus = { version = "5", default-features = false, features = ["blocking-api", "async-io"] }
+
+[dev-dependencies]
+nv-clean.workspace = true
+tempfile = "3"
+norse-rustguard = { workspace = true, features = ["testkit"] }
+# The processing worker on a thread, for the processing tests.
+nv-worker = { path = "../nv-worker" }
+hound = "3"
+sha2 = "0.11"
+
+[lints]
+workspace = true

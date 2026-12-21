@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <title>Compact Wireless Dual-Transmitter Kit</title>
+  <desc>Unbranded studio illustration of an open clamshell charging case with two bays and a centre channel, two glossy clip-on transmitters with a small mesh port on the top edge, and a slim receiver with an upright USB-C plug.</desc>
+  <defs>
+    <radialGradient id="kit-aura" cx="48%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#B49BFF" stop-opacity="0.16"/>
+      <stop offset="46%" stop-color="#7A4FD0" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#14213d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06070b" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#0a0c12" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0a0c12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a3f4e"/>
+      <stop offset="18%" stop-color="#22252f"/>
+      <stop offset="70%" stop-color="#15171d"/>
+      <stop offset="100%" stop-color="#0d0e12"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2e3240"/>
+      <stop offset="45%" stop-color="#1a1c24"/>
+      <stop offset="100%" stop-color="#101116"/>
+    </linearGradient>
+    <linearGradient id="well" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#07080b"/>
+      <stop offset="60%" stop-color="#121319"/>
+      <stop offset="100%" stop-color="#1b1d25"/>
+    </linearGradient>
+    <linearGradient id="lid-pocket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0c10"/>
+      <stop offset="100%" stop-color="#1d2029"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a5064"/>
+      <stop offset="22%" stop-color="#1f222b"/>
+      <stop offset="60%" stop-color="#121319"/>
+      <stop offset="100%" stop-color="#20242f"/>
+    </linearGradient>
+    <linearGradient id="gloss-streak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a2e39"/>
+      <stop offset="100%" stop-color="#0c0d11"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7d8496"/>
+      <stop offset="40%" stop-color="#e3e7f0"/>
+      <stop offset="70%" stop-color="#a6adbd"/>
+      <stop offset="100%" stop-color="#5b6172"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4dc9a"/>
+      <stop offset="100%" stop-color="#a8822e"/>
+    </linearGradient>
+    <pattern id="mesh" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#15171d"/>
+      <circle cx="2" cy="2" r="1" fill="#4a5064"/>
+    </pattern>
+    <radialGradient id="led" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#efe8ff"/>
+      <stop offset="40%" stop-color="#B49BFF"/>
+      <stop offset="100%" stop-color="#B49BFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="400" cy="300" rx="340" ry="250" fill="url(#kit-aura)"/>
+  <ellipse cx="270" cy="438" rx="175" ry="26" fill="url(#shadow)"/>
+  <ellipse cx="540" cy="470" rx="220" ry="28" fill="url(#shadow)"/>
+
+  <!-- ===== charging case ===== -->
+  <!-- lid, open and upright behind the base -->
+  <path d="M 150 300 L 146 160 C 145 128, 168 108, 200 108 L 340 108 C 372 108, 395 128, 394 160 L 390 300 Z" fill="url(#lid)" stroke="#3a3f4e" stroke-width="1.4"/>
+  <path d="M 150 300 L 146 160 C 145 128, 168 108, 200 108 L 340 108" fill="none" stroke="#B49BFF" stroke-opacity="0.28" stroke-width="1.6"/>
+  <!-- the pockets moulded into the lid -->
+  <rect x="170" y="134" width="74" height="150" rx="24" fill="url(#lid-pocket)"/>
+  <rect x="254" y="134" width="32" height="150" rx="14" fill="url(#lid-pocket)"/>
+  <rect x="296" y="134" width="74" height="150" rx="24" fill="url(#lid-pocket)"/>
+  <g fill="none" stroke="#3a3f4e" stroke-width="1" stroke-opacity="0.7">
+    <rect x="170" y="134" width="74" height="150" rx="24"/>
+    <rect x="254" y="134" width="32" height="150" rx="14"/>
+    <rect x="296" y="134" width="74" height="150" rx="24"/>
+  </g>
+  <!-- hinge -->
+  <rect x="160" y="294" width="220" height="12" rx="6" fill="#0b0c10"/>
+
+  <!-- base: front wall -->
+  <path d="M 128 330 L 128 380 C 128 412, 150 430, 186 430 L 354 430 C 390 430, 412 412, 412 380 L 412 330 Z" fill="url(#shell)"/>
+  <path d="M 134 392 C 140 418, 160 426, 188 426 L 352 426 C 380 426, 400 418, 406 392" fill="none" stroke="#3a3f4e" stroke-width="1.2" stroke-opacity="0.6"/>
+  <!-- base: top rim and tray, seen from above -->
+  <rect x="128" y="296" width="284" height="72" rx="30" fill="#2a2e39"/>
+  <rect x="128" y="296" width="284" height="72" rx="30" fill="none" stroke="#B49BFF" stroke-opacity="0.22" stroke-width="1.4"/>
+  <rect x="140" y="304" width="260" height="58" rx="24" fill="#16181f"/>
+  <!-- two transmitter bays and the receiver channel -->
+  <rect x="152" y="310" width="94" height="46" rx="16" fill="url(#well)"/>
+  <rect x="294" y="310" width="94" height="46" rx="16" fill="url(#well)"/>
+  <rect x="254" y="310" width="32" height="46" rx="10" fill="url(#well)"/>
+  <!-- gold charging pins -->
+  <g fill="url(#gold)">
+    <circle cx="224" cy="346" r="2.6"/><circle cx="232" cy="346" r="2.6"/>
+    <circle cx="366" cy="346" r="2.6"/><circle cx="374" cy="346" r="2.6"/>
+  </g>
+  <rect x="263" y="340" width="14" height="6" rx="3" fill="#2a2e39"/>
+
+  <!-- ===== transmitter, left, clip side up ===== -->
+  <g transform="translate(398 436) rotate(-12)">
+    <rect x="0" y="8" width="96" height="84" rx="20" fill="url(#side)"/>
+    <rect x="0" y="0" width="96" height="84" rx="20" fill="url(#gloss)" stroke="#3a3f4e" stroke-width="1.2"/>
+    <rect x="0" y="0" width="96" height="84" rx="20" fill="url(#gloss-streak)"/>
+    <!-- mesh port on the top edge -->
+    <rect x="10" y="-4" width="26" height="12" rx="6" fill="url(#mesh)" stroke="#0b0c10" stroke-width="1"/>
+    <path d="M 22 2 L 80 2" stroke="#B49BFF" stroke-opacity="0.25" stroke-width="1.4"/>
+  </g>
+
+  <!-- ===== transmitter, right ===== -->
+  <g transform="translate(640 396) rotate(14)">
+    <rect x="0" y="8" width="96" height="84" rx="20" fill="url(#side)"/>
+    <rect x="0" y="0" width="96" height="84" rx="20" fill="url(#gloss)" stroke="#3a3f4e" stroke-width="1.2"/>
+    <rect x="0" y="0" width="96" height="84" rx="20" fill="url(#gloss-streak)"/>
+    <rect x="10" y="-4" width="26" height="12" rx="6" fill="url(#mesh)" stroke="#0b0c10" stroke-width="1"/>
+    <path d="M 22 2 L 80 2" stroke="#B49BFF" stroke-opacity="0.25" stroke-width="1.4"/>
+  </g>
+
+  <!-- ===== receiver with upright USB-C plug ===== -->
+  <g transform="translate(488 452)">
+    <!-- plug -->
+    <rect x="62" y="-34" width="40" height="22" rx="4" fill="#0f1015"/>
+    <rect x="66" y="-56" width="32" height="26" rx="7" fill="url(#steel)"/>
+    <rect x="72" y="-51" width="20" height="8" rx="4" fill="#20232c"/>
+    <rect x="76" y="-48.5" width="12" height="3" rx="1.5" fill="#6b7285"/>
+    <!-- body -->
+    <rect x="0" y="-12" width="164" height="50" rx="14" fill="url(#side)"/>
+    <rect x="0" y="-16" width="164" height="44" rx="14" fill="url(#gloss)" stroke="#3a3f4e" stroke-width="1.2"/>
+    <rect x="0" y="-16" width="164" height="44" rx="14" fill="url(#gloss-streak)"/>
+    <!-- status light -->
+    <circle cx="146" cy="6" r="8" fill="url(#led)"/>
+    <circle cx="146" cy="6" r="2" fill="#f3eeff"/>
+  </g>
+</svg>

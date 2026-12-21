@@ -1,0 +1,19 @@
+[package]
+name = "nv-guard"
+description = "Norse Voice: the sentinel (D4). Every capability and driver is a Norse RustGuard feature"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+nv-core.workspace = true
+norse-rustguard.workspace = true
+
+[dev-dependencies]
+norse-rustguard = { workspace = true, features = ["testkit"] }
+
+[lints]
+workspace = true

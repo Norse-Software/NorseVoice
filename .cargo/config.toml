@@ -1,0 +1,19 @@
+# Build settings for every cargo command in this repository.
+
+[env]
+# whisper.cpp (ggml, built by whisper-rs-sys, which passes GGML_* variables on to CMake) must not
+# be tuned to the build machine: with GGML_NATIVE it uses every instruction the build CPU has and
+# a release build crashes (SIGILL) on another person's CPU, and when SOURCE_DATE_EPOCH is set
+# (reproducible package builds) ggml turns NATIVE and every x86 extension off, which makes it many
+# times slower. So the CPU level is fixed: x86-64-v3 (AVX2, FMA, F16C, BMI2; Intel Haswell and AMD
+# Excavator, 2013 and later). The flags are ignored on other architectures. A variable set in the
+# environment wins over these (`force` is not set).
+GGML_NATIVE = "OFF"
+GGML_SSE42 = "ON"
+GGML_AVX = "ON"
+GGML_AVX2 = "ON"
+GGML_BMI2 = "ON"
+GGML_FMA = "ON"
+GGML_F16C = "ON"
+GGML_AVX512 = "OFF"
+GGML_AVX_VNNI = "OFF"

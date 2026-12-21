@@ -1,0 +1,29 @@
+[package]
+name = "nv-cli"
+description = "Norse Voice: command-line client for the service (norse-voice-ctl)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "norse-voice-ctl"
+path = "src/main.rs"
+
+[dependencies]
+nv-core.workspace = true
+nv-ipc.workspace = true
+# `update check` and `update install` (D17.59), the same path as the app's.
+nv-update.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+# Signs the made-up releases of the update tests with throwaway keys. BSD-3-Clause.
+ed25519-dalek = { version = "3", default-features = false, features = ["fast"] }
+
+[lints]
+workspace = true

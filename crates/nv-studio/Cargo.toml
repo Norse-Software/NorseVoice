@@ -1,0 +1,18 @@
+[package]
+name = "nv-studio"
+description = "Norse Voice: the Studio layer model (channels, buses, mix-minus) and its PipeWire config generator (D7)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+
+[dev-dependencies]
+toml.workspace = true
+
+[lints]
+workspace = true

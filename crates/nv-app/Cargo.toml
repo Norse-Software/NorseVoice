@@ -1,0 +1,61 @@
+[package]
+name = "nv-app"
+description = "Norse Voice: the control panel (egui). A client of norse-voiced, or self-contained with --demo"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "norse-voice"
+path = "src/main.rs"
+
+[dependencies]
+nv-core.workspace = true
+nv-guard.workspace = true
+nv-drivers.workspace = true
+nv-sim.workspace = true
+nv-ipc.workspace = true
+# The channel strip's parameters, presets and Voice EQ curve, the same as the service's (pure Rust).
+nv-dsp.workspace = true
+nv-look.workspace = true
+nv-keys.workspace = true
+norse-rustguard.workspace = true
+# The Updates card and the daily check (D17.59).
+nv-update.workspace = true
+# Ends the old service and tray after an update where no systemd does it. MIT/Apache-2.0.
+rustix = { version = "1", default-features = false, features = ["std", "process"] }
+eframe.workspace = true
+serde.workspace = true
+toml.workspace = true
+# Tray (StatusNotifierItem over D-Bus). Licence: Unlicense, GPL-compatible.
+ksni = { version = "0.3.6", default-features = false, features = ["tokio", "blocking"] }
+# Decodes the built-in logo PNG. Already used by eframe; MIT/Apache-2.0, GPL-compatible.
+image = { version = "0.25", default-features = false, features = ["png"] }
+# Asks the session bus whether the panel shows tray icons. Already used by ksni; MIT, GPL-compatible.
+zbus = { version = "5", default-features = false, features = ["blocking-api", "async-io"] }
+# Waits for the service's socket without polling. Licence: ISC, GPL-compatible.
+inotify = { version = "0.11", default-features = false }
+# Rasterises the embedded SVG icons (resvg) and caches them per size. Licences checked (D17.22),
+# all GPL-3.0 compatible: egui_extras, resvg, usvg, svgtypes, simplecss, kurbo, data-url, roxmltree,
+# base64, png, enum-map: MIT OR Apache-2.0; tiny-skia, tiny-skia-path: BSD-3-Clause; arrayref:
+# BSD-2-Clause; float-cmp, imagesize, pico-args, rgb, strict-num, xmlwriter: MIT.
+egui_extras = { version = "0.37", default-features = false, features = ["svg"] }
+# Draws the tray's recording and paused pictures (and every icon in a test), with the renderer
+# egui_extras uses (already in the tree, licence above). Apache-2.0 OR MIT.
+resvg = { version = "0.45", default-features = false }
+
+[dev-dependencies]
+# Headless UI tests (renders nothing on screen). Same release train as egui.
+egui_kittest = { version = "0.37", default-features = false, features = ["eframe", "wgpu", "snapshot"] }
+norse-rustguard = { workspace = true, features = ["testkit"] }
+# The answers of norse-voice-mcp in the studio trial.
+serde_json.workspace = true
+tempfile = "3"
+# Signs the made-up releases of the update tests with throwaway keys. BSD-3-Clause.
+ed25519-dalek = { version = "3", default-features = false, features = ["fast"] }
+
+[lints]
+workspace = true

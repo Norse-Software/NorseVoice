@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- packaging/stage.sh replaces @HELPER_DIR@ with the folder the helper programs are in. -->
+<policyconfig>
+  <vendor>Norse Software</vendor>
+  <vendor_url>https://github.com/Norse-Software/NorseVoice</vendor_url>
+  <icon_name>norse-voice</icon_name>
+  <action id="no.norsesoftware.norse-voice.update">
+    <description>Install an update of Norse Voice</description>
+    <message>Authentication is required to install the new version of Norse Voice</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">@HELPER_DIR@/norse-voice-update-helper</annotate>
+  </action>
+</policyconfig>

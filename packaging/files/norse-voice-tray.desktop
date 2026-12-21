@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Voice (tray)
+Comment=Microphone status and mute in the system tray
+Exec=norse-voice --tray
+TryExec=norse-voice
+Icon=norse-voice
+Terminal=false
+Categories=AudioVideo;Audio;Mixer;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3
+X-KDE-autostart-after=panel
+Hidden=false
+# systemd sessions use norse-voice-tray.service instead, which the app enables (D15).
+X-systemd-skip=true

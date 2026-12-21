@@ -1,0 +1,92 @@
+# Maintainer: Norse Software <noreply@norse-software.invalid>
+# Builds Norse Voice from source. Use from a checkout of the repository:
+#   cd packaging/arch && makepkg -si
+# (the PKGBUILD then uses the checkout itself as the source), or copy it alone into an empty
+# directory to build the released version from a git clone of the repository.
+#
+# With NORSE_VOICE_BIN_DIR set to a folder of built programs, nothing is compiled: this is how the
+# release files are made (packaging/podman/arch-package.sh), so both kinds are the same package.
+
+pkgbase=norse-voice
+pkgname=('norse-voice' 'norse-voice-enhance')
+pkgver=26.12.1alpha
+pkgrel=1
+pkgdesc='Control panel for USB microphones'
+arch=('x86_64')
+url='https://github.com/Norse-Software/NorseVoice'
+license=('GPL-3.0-or-later')
+makedepends=('alsa-lib' 'cargo' 'cmake' 'clang' 'git' 'libpipewire' 'pkgconf' 'shaderc' 'vulkan-headers'
+             'vulkan-icd-loader')
+options=('!lto' '!debug')
+
+# Inside a checkout the source is the checkout itself; otherwise clone it.
+_checkout="$(cd "$startdir/../.." 2>/dev/null && pwd)"
+if [ -f "$_checkout/packaging/stage.sh" ]; then
+  source=()
+  _srcdir="$_checkout"
+else
+  _tag="v${pkgver/alpha/-alpha}"
+  source=("$pkgbase::git+$url.git#tag=${_tag/beta/-beta}")
+  sha256sums=('SKIP')
+  _srcdir="$srcdir/$pkgbase"
+fi
+if [ -n "${NORSE_VOICE_BIN_DIR:-}" ]; then
+  _bindir="$NORSE_VOICE_BIN_DIR"
+  # The programs go in exactly as they were built.
+  options+=('!strip')
+else
+  _bindir=""
+fi
+
+prepare() {
+  [ -z "$_bindir" ] || return 0
+  cd "$_srcdir"
+  export CARGO_HOME="$srcdir/cargo-home"
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+  # shaderc 2026.5 refuses ggml's double include of rte.glsl; see the script.
+  sh packaging/ggml-rte-guard.sh "$CARGO_HOME"
+}
+
+build() {
+  [ -z "$_bindir" ] || return 0
+  cd "$_srcdir"
+  # Keeps the build folder's path out of the programs.
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=."
+  export CARGO_HOME="$srcdir/cargo-home"
+  export CARGO_TARGET_DIR="$srcdir/target"
+  cargo build --release --frozen --workspace --features nv-worker/vulkan
+}
+
+check() {
+  cd "$_srcdir"
+  export CARGO_HOME="$srcdir/cargo-home"
+  export CARGO_TARGET_DIR="$srcdir/target"
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=."
+  # Non-GUI crates only; the GUI needs a display.
+  cargo test --release --frozen \
+    -p nv-core -p nv-guard -p nv-drivers -p nv-sim -p nv-profile -p nv-ipc -p nv-look
+}
+
+package_norse-voice() {
+  pkgdesc='Control panel for USB microphones'
+  # alsa-lib: gain on the RØDE microphones is set through the sound card's controls.
+  # The display libraries are opened while the GUI runs, so namcap does not find them.
+  depends=('gcc-libs' 'glibc' 'alsa-lib' 'libpipewire' 'libglvnd' 'wayland' 'libxkbcommon'
+           'libxkbcommon-x11' 'libx11' 'libxcursor' 'libxi')
+  backup=('etc/xdg/autostart/norse-voice-tray.desktop')
+  optdepends=('xdg-utils: open folders and links'
+              'polkit: install updates and microphone access from the app'
+              'norse-voice-enhance: offline voice enhancement and speech transcription')
+  cd "$_srcdir"
+  bash packaging/stage.sh "$pkgdir" --only main --bin-dir "${_bindir:-$srcdir/target/release}" \
+    --worker-dir /usr/lib/norse-voice
+}
+
+package_norse-voice-enhance() {
+  pkgdesc='Offline voice enhancement and speech transcription worker for Norse Voice'
+  depends=('gcc-libs' 'glibc' 'vulkan-icd-loader')
+  optdepends=('vulkan-driver: GPU acceleration for speech recognition')
+  cd "$_srcdir"
+  bash packaging/stage.sh "$pkgdir" --only enhance --bin-dir "${_bindir:-$srcdir/target/release}" \
+    --worker-dir /usr/lib/norse-voice --license-dir /usr/share/licenses/norse-voice-enhance
+}

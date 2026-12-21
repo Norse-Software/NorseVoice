@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Norse Voice tray icon, muted: the microphone with a diagonal slash. Own artwork. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <defs>
+    <mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="16">
+      <rect width="16" height="16" fill="#ffffff"/>
+      <path d="M2.2 1.6L13.8 14.4" stroke="#000000" stroke-width="3.6" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <g mask="url(#gap)">
+    <rect x="5.75" y="1" width="4.5" height="8.5" rx="2.25" fill="#bebebe"/>
+    <g fill="none" stroke="#bebebe" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.4 7.2V8.2A4.6 4.6 0 0 0 12.6 8.2V7.2"/>
+      <path d="M8 12.8V14.4"/>
+      <path d="M5.8 14.4H10.2"/>
+    </g>
+  </g>
+  <path d="M2.2 1.6L13.8 14.4" fill="none" stroke="#bebebe" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,39 @@
+[package]
+name = "nv-update"
+description = "Norse Voice: the update check against GitHub Releases, and the root helper that installs a signed package (D17.59)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "norse-voice-update-helper"
+path = "src/bin/helper.rs"
+
+[dependencies]
+# Is a recording open? Asked of the service before anything is installed.
+nv-ipc.workspace = true
+# Ed25519 signature check of SHA256SUMS. Verification only: nothing here can sign.
+# Licence: BSD-3-Clause.
+ed25519-dalek = { version = "3", default-features = false, features = ["fast", "zeroize"] }
+# Licences: MIT OR Apache-2.0.
+base64 = "0.22"
+sha2 = "0.11"
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+# HTTPS, as in nv-models: no gzip, rustls with ring, the system's certificate store.
+# Licences: MIT OR Apache-2.0; rustls Apache-2.0 OR ISC OR MIT; ring Apache-2.0 AND ISC.
+ureq = { version = "3.6", default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+# Safe wrappers for what the root helper sets up (session, umask, limits) and for statvfs.
+# Licences: Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT.
+rustix = { version = "1", features = ["fs", "process"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

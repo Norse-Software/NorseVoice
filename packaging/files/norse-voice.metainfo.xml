@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>no.norse.voice</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Norse Voice</name>
+  <summary>Control panel for USB microphones</summary>
+  <developer id="no.norse">
+    <name>Norse Software</name>
+  </developer>
+  <description>
+    <p>
+      Norse Voice is a control panel for USB microphones on Linux. It starts with the RØDE PodMic USB
+      and is built to grow to more devices.
+    </p>
+    <p>
+      A background service owns the microphone. The panel, a tray icon and a command-line tool talk to
+      it, so your settings and profiles work even when the window is closed. Profiles are saved on your
+      computer, never on the microphone.
+    </p>
+    <p>
+      Norse Voice is not made by or affiliated with the makers of the microphones it supports.
+    </p>
+  </description>
+  <url type="homepage">https://github.com/Norse-Software/NorseVoice</url>
+  <url type="bugtracker">https://github.com/Norse-Software/NorseVoice/issues</url>
+  <launchable type="desktop-id">norse-voice.desktop</launchable>
+  <provides>
+    <binary>norse-voice</binary>
+    <binary>norse-voiced</binary>
+    <binary>norse-voice-ctl</binary>
+    <binary>norse-voice-mcp</binary>
+    <binary>norse-voice-re</binary>
+  </provides>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Mixer</category>
+  </categories>
+  <keywords>
+    <keyword>microphone</keyword>
+    <keyword>usb</keyword>
+    <keyword>audio</keyword>
+  </keywords>
+  <content_rating type="oars-1.1"/>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <releases>
+    <release version="26.12.1-alpha" type="development" date="2026-12-21"/>
+  </releases>
+</component>

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Voice
+GenericName=Microphone Control Panel
+Comment=Control panel for USB microphones
+Exec=norse-voice
+TryExec=norse-voice
+Icon=norse-voice
+Terminal=false
+Categories=AudioVideo;Audio;Mixer;
+Keywords=microphone;mic;usb;gain;mute;audio;podcast;
+StartupNotify=false
+StartupWMClass=norse-voice

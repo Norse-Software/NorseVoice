@@ -1,0 +1,21 @@
+[package]
+name = "nv-clean"
+description = "Norse Voice: offline recording clean up (silence finder, tighten pauses, room tone, loudness checks)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+nv-record.workspace = true
+nv-dsp.workspace = true
+ebur128 = "0.1.11"
+serde.workspace = true
+
+[dev-dependencies]
+hound = "3"
+
+[lints]
+workspace = true

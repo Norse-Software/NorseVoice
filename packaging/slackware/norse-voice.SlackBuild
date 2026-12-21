@@ -1,0 +1,90 @@
+#!/bin/bash
+# SlackBuild for Norse Voice (Slackware -current).
+#
+# Builds from source, for a person who wants that. A release has ready packages, which also run on
+# Slackware 15.0; its PipeWire (0.3.44) is too old to build with. Run build.sh next to this file, or
+# see README.md there for the steps by hand.
+#
+# Needs a full Slackware install (cmake, llvm, pipewire, alsa-lib and vulkan-sdk are part of it), Rust
+# 1.95 or newer (Slackware's or rustup's), and network access or a source archive with the crates in
+# it (packaging/source-tarball.sh <folder> --vendor).
+#
+# Put NorseVoice-$VERSION.tar.gz (top folder NorseVoice-$VERSION) next to this script.
+#
+# Environment: VERSION, BUILD, TAG, TMP, OUTPUT can be overridden.
+
+cd "$(dirname "$0")" || exit 1
+CWD=$(pwd)
+
+PRGNAM=norse-voice
+VERSION=${VERSION:-26.12.1-alpha}
+PKGVER=${VERSION//-/_}   # "-" separates the fields of a Slackware package name
+SRC=NorseVoice-$VERSION
+BUILD=${BUILD:-1}
+TAG=${TAG:-_SBo}
+PKGTYPE=${PKGTYPE:-txz}
+
+if [ -z "$ARCH" ]; then
+  case "$(uname -m)" in
+    i?86) ARCH=i586 ;;
+    arm*) ARCH=arm ;;
+    *) ARCH=$(uname -m) ;;
+  esac
+fi
+
+if [ "$ARCH" != "x86_64" ]; then
+  echo "$PRGNAM: only x86_64 is supported" >&2
+  exit 1
+fi
+
+TMP=${TMP:-/tmp/SBo}
+PKG=$TMP/package-$PRGNAM
+OUTPUT=${OUTPUT:-/tmp}
+
+set -eu
+
+rm -rf "$PKG"
+mkdir -p "$TMP" "$PKG" "$OUTPUT"
+cd "$TMP"
+rm -rf "$SRC"
+tar xvf "$CWD/$SRC.tar.gz"
+cd "$SRC"
+chown -R root:root .
+find -L . -perm /111 -a \! -perm 755 -a -exec chmod 755 {} \+ -o \
+ \! -perm /111 -a \! -perm 644 -a -exec chmod 644 {} \+
+
+export CARGO_TARGET_DIR="$TMP/$PRGNAM-target"
+CARGO_FLAGS="--release --locked -j${NUMJOBS:-4} --workspace"
+if [ -f vendor-config.toml ] && [ -d vendor-crates ]; then
+  mkdir -p .cargo
+  printf '\n' >> .cargo/config.toml
+  cat vendor-config.toml >> .cargo/config.toml
+  CARGO_FLAGS="$CARGO_FLAGS --offline"
+  sh packaging/ggml-rte-guard.sh vendor-crates
+else
+  export CARGO_HOME="$TMP/$PRGNAM-cargo-home"
+  cargo fetch --locked
+  # shaderc 2026.5 refuses ggml's double include of rte.glsl; see the script.
+  sh packaging/ggml-rte-guard.sh "$CARGO_HOME"
+fi
+# shellcheck disable=SC2086
+cargo build $CARGO_FLAGS
+
+bash packaging/stage.sh "$PKG" --only main --bin-dir "$CARGO_TARGET_DIR/release" \
+  --license-dir "/usr/doc/$PRGNAM-$PKGVER"
+
+# Slackware keeps udev rules in /lib/udev/rules.d and has no systemd: drop the user unit.
+mkdir -p "$PKG/lib/udev/rules.d"
+mv "$PKG/usr/lib/udev/rules.d/70-norse-voice.rules" "$PKG/lib/udev/rules.d/"
+rm -rf "$PKG/usr/lib/udev" "$PKG/usr/lib/systemd"
+rmdir "$PKG/usr/lib" 2>/dev/null || true
+
+find "$PKG" -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
+  | cut -f 1 -d : | xargs strip --strip-unneeded 2>/dev/null || true
+
+mkdir -p "$PKG/install"
+cat "$CWD/slack-desc" > "$PKG/install/slack-desc"
+cat "$CWD/doinst.sh" > "$PKG/install/doinst.sh"
+
+cd "$PKG"
+/sbin/makepkg -l y -c n "$OUTPUT/$PRGNAM-$PKGVER-$ARCH-$BUILD$TAG.$PKGTYPE"
