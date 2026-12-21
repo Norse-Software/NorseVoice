@@ -461,6 +461,17 @@ fn has_rebuild_os_thread() -> bool {
     false
 }
 
+/// The system can list a thread for a moment after it was joined.
+fn rebuild_os_threads_end() -> bool {
+    (0..500).any(|_| {
+        let gone = !has_rebuild_os_thread();
+        if !gone {
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        }
+        gone
+    })
+}
+
 #[test]
 fn background_rebuild_matches_inline_writer_reports_progress_and_exits_cleanly() {
     let _guard = BG_TEST_LOCK.lock().unwrap();
@@ -499,7 +510,7 @@ fn background_rebuild_matches_inline_writer_reports_progress_and_exits_cleanly()
 
     // Zero idle threads after completion.
     assert_eq!(active_rebuilds(), 0);
-    assert!(!has_rebuild_os_thread());
+    assert!(rebuild_os_threads_end());
 }
 
 #[test]
@@ -577,7 +588,7 @@ fn background_rebuild_cancel_mid_rebuild_preserves_existing_file_and_cleans_temp
         .collect();
     assert!(leftovers.is_empty(), "leftover temp files: {leftovers:?}");
     assert_eq!(active_rebuilds(), 0);
-    assert!(!has_rebuild_os_thread());
+    assert!(rebuild_os_threads_end());
 }
 
 #[test]
@@ -593,7 +604,7 @@ fn dropping_background_rebuild_cancels_and_joins_without_leaking_threads() {
     drop(job);
 
     assert_eq!(active_rebuilds(), 0);
-    assert!(!has_rebuild_os_thread());
+    assert!(rebuild_os_threads_end());
     assert!(!out.exists(), "cancelled before finishing leaves no output");
 
     // Invalid WAV returns error and does not leak threads.

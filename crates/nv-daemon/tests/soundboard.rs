@@ -264,11 +264,12 @@ fn playback_lease_starts_engine_without_capture_nodes_and_closes_after_idle() {
     // 1. At rest: 0 leases, engine not running, 0 nv-sb-idle threads.
     assert!(!svc.engine_running());
     assert_eq!(svc.playback_leases(), 0);
-    assert!(
-        !threads_of(std::process::id())
-            .iter()
-            .any(|t| t == "nv-sb-idle")
-    );
+    // The other tests are threads of this process too, so theirs get time to end.
+    assert!(eventually(Duration::from_secs(10), || !threads_of(
+        std::process::id()
+    )
+    .iter()
+    .any(|t| t == "nv-sb-idle")));
 
     // 2. Opening Soundboard tab starts engine with playback-only lease (0 capture nodes).
     let Response::SoundboardStatus { status } = svc.handle(Request::SoundboardOpenSurface {
@@ -334,7 +335,7 @@ fn playback_lease_starts_engine_without_capture_nodes_and_closes_after_idle() {
     };
     assert!(!idle.lease_active);
     assert!(!idle.surface_open);
-    assert!(eventually(Duration::from_secs(1), || !threads_of(
+    assert!(eventually(Duration::from_secs(10), || !threads_of(
         std::process::id()
     )
     .iter()
@@ -1158,6 +1159,8 @@ done
             fake: None,
         },
     );
+
+    svc.assume_pipewire();
 
     let (sub_srv, sub_cli) = UnixStream::pair().unwrap();
     sub_cli

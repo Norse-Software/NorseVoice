@@ -39,6 +39,21 @@ fn thread_launcher() -> Launcher {
     })
 }
 
+/// This build's engine with its fake backend: a playback here must never reach the sound server of
+/// the person who runs the tests.
+fn fake_engine() -> crate::audio::EngineConfig {
+    let exe = std::env::current_exe().unwrap();
+    let program = exe
+        .ancestors()
+        .map(|d| d.join(nv_audio::ENGINE_BINARY))
+        .find(|p| p.is_file())
+        .unwrap_or_else(|| exe.with_file_name("norse-voice-engine-is-not-built"));
+    crate::audio::EngineConfig {
+        program: Some(program),
+        fake: Some("signal=silence,channels=2".into()),
+    }
+}
+
 fn fx_with(fake: bool, launcher: Launcher, watchdog: Duration, ready: Duration) -> Fx {
     fx_config(fake, launcher, watchdog, ready, false)
 }
@@ -49,6 +64,24 @@ fn fx_config(
     watchdog: Duration,
     ready: Duration,
     voice_fx: bool,
+) -> Fx {
+    fx_engine(
+        fake,
+        launcher,
+        watchdog,
+        ready,
+        voice_fx,
+        crate::audio::EngineConfig::default(),
+    )
+}
+
+fn fx_engine(
+    fake: bool,
+    launcher: Launcher,
+    watchdog: Duration,
+    ready: Duration,
+    voice_fx: bool,
+    engine: crate::audio::EngineConfig,
 ) -> Fx {
     let dir = tempfile::tempdir().unwrap();
     let rec = dir.path().join("recordings");
@@ -61,7 +94,7 @@ fn fx_config(
     if let Some(path) = &config {
         crate::config::voice_fx_on(path);
     }
-    let service = Service::new(nv_guard::Sentinel::new(guard), None, config);
+    let service = Service::with_engine(nv_guard::Sentinel::new(guard), None, config, engine);
     service.configure_studio(StudioConfig {
         recordings_dir: Some(rec.clone()),
         voice_presets_dir: None,
@@ -2154,7 +2187,14 @@ fn follow_voice_model_matrix_covers_cpu_cores_gpu_and_fallbacks() {
 
 #[test]
 fn listen_enhanced_streams_to_scratch_pauses_on_record_refuses_agent_and_keeps_on_explicit_save() {
-    let f = fx();
+    let f = fx_engine(
+        true,
+        thread_launcher(),
+        Duration::from_secs(60),
+        Duration::from_secs(20),
+        false,
+        fake_engine(),
+    );
     let take_dir = seed_take(&f.rec, "listen-take", 5);
     let orig_wav = fs::read(take_dir.join("Mix.wav")).unwrap();
     let orig_toml = fs::read(take_dir.join("take.toml")).unwrap();

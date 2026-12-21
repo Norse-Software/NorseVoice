@@ -940,6 +940,17 @@ mod tests {
 
     static LOOPBACK_THREAD_LOCK: Mutex<()> = Mutex::new(());
 
+    /// How many are left. The system can list a thread for a moment after it was joined.
+    fn loopback_threads_left() -> usize {
+        for _ in 0..500 {
+            if count_loopback_threads() == 0 {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        }
+        count_loopback_threads()
+    }
+
     fn count_loopback_threads() -> usize {
         let Ok(entries) = std::fs::read_dir("/proc/self/task") else {
             return 0;
@@ -958,7 +969,7 @@ mod tests {
         let _guard = LOOPBACK_THREAD_LOCK
             .lock()
             .unwrap_or_else(|e| e.into_inner());
-        assert_eq!(count_loopback_threads(), 0);
+        assert_eq!(loopback_threads_left(), 0);
         // 1. Clean 937-sample delay through FakeBackend -> 19.5 ms ± 0.1 ms.
         let mut backend = FakeBackend::new(FakeSpec::parse("signal=silence,channels=1").unwrap());
         backend.loopback_sim = Some(LoopbackSimConfig::new(937));
@@ -1002,7 +1013,7 @@ mod tests {
         spk_backend.loopback_sim = Some(LoopbackSimConfig::new(937));
         let err = measure_loopback(&mut spk_backend, &cfg).unwrap_err();
         assert!(err.0.contains("speakers"), "{err}");
-        assert_eq!(count_loopback_threads(), 0);
+        assert_eq!(loopback_threads_left(), 0);
     }
 
     #[test]
@@ -1013,7 +1024,7 @@ mod tests {
         let _guard = LOOPBACK_THREAD_LOCK
             .lock()
             .unwrap_or_else(|e| e.into_inner());
-        assert_eq!(count_loopback_threads(), 0);
+        assert_eq!(loopback_threads_left(), 0);
 
         let mut backend = FakeBackend::new(FakeSpec::parse("signal=silence,channels=1").unwrap());
         backend.loopback_sim = Some(LoopbackSimConfig::new(937).with_snr_db(-10.0));
@@ -1052,7 +1063,7 @@ mod tests {
                     .unwrap()
                     .unwrap();
                 assert_eq!(sent.latency_samples, res.latency_samples);
-                assert_eq!(count_loopback_threads(), 0);
+                assert_eq!(loopback_threads_left(), 0);
                 return;
             }
         }

@@ -64,6 +64,7 @@ impl TestService {
             export_dirs_path: Some(dir.join("export-dirs.toml")),
             ..StudioConfig::default()
         });
+        service.assume_pipewire();
         service.add_simulated(&nv_drivers::models::PODMIC_USB);
         service.add_simulated(&nv_drivers::models::WIRELESS_MICRO);
 

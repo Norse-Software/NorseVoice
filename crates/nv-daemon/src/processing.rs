@@ -2315,6 +2315,10 @@ impl Service {
         }
         let cpu_cores =
             std::thread::available_parallelism().map_or(4, |n| u32::try_from(n.get()).unwrap_or(4));
+        // Too few processors means no speech model, so the tests always see eight. The choice by
+        // number of processors is tested on its own (`select_follow_model_for`).
+        #[cfg(test)]
+        let cpu_cores = cpu_cores.max(8);
         let (has_gpu, vram_free_mb) = if self.gpu_now(st) == GpuNow::Yes {
             let free = st
                 .gpu

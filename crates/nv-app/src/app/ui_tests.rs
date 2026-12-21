@@ -26,6 +26,8 @@ fn window_on(fake: &FakeSystem, voice_fx: bool) -> Harness<'static, NorseVoiceAp
         .start_detached();
     Harness::builder()
         .with_size(vec2(1400.0, 1600.0))
+        // On a slow machine an answer from a thread comes after a few more frames.
+        .with_max_steps(64)
         .build_eframe(move |cc| {
             let mut backend = DemoBackend::with_guard(guard, DemoSetup::default());
             backend.set_voice_fx(voice_fx);

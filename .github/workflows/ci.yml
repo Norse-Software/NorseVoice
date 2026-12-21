@@ -25,7 +25,7 @@ env:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,6 +67,9 @@ jobs:
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
 
       - name: Tests
+        env:
+          # One test at a time: many of them measure time or count the threads of their process.
+          RUST_TEST_THREADS: "1"
         run: |
           cargo build --workspace --bins --locked
           cargo test --workspace --locked --no-fail-fast

@@ -332,6 +332,8 @@ pub struct Audio {
     /// The voice-mix switch, readable without the state lock (from `broadcast`, which may run
     /// under the device list's lock).
     voice_mix_on: AtomicBool,
+    /// Set by tests whose stand-in engine needs no PipeWire ([`Service::assume_pipewire`]).
+    assume_pipewire: AtomicBool,
     next_lease: AtomicU64,
     monitor_cv: Condvar,
     playback_cv: Condvar,
@@ -345,6 +347,7 @@ impl Audio {
             config,
             state: Mutex::new(State::default()),
             voice_mix_on: AtomicBool::new(false),
+            assume_pipewire: AtomicBool::new(false),
             next_lease: AtomicU64::new(1),
             monitor_cv: Condvar::new(),
             playback_cv: Condvar::new(),
@@ -382,12 +385,21 @@ impl Service {
     /// Looks whether PipeWire is there (or the fake backend makes it unnecessary) and tells the
     /// sentinel. Reads one file's type; connects to nothing.
     pub(crate) fn probe_pipewire(&self) {
-        if self.audio().config.fake.is_some() {
+        let audio = self.audio();
+        if audio.config.fake.is_some() || audio.assume_pipewire.load(Ordering::Relaxed) {
             self.sentinel().pipewire(true, Source::App);
         } else {
             self.sentinel()
                 .pipewire(nv_audio::pipewire_present(), Source::Probe);
         }
+    }
+
+    /// For tests with a stand-in engine: they must pass on a machine without PipeWire too, such as
+    /// a build server.
+    #[doc(hidden)]
+    pub fn assume_pipewire(&self) {
+        self.audio().assume_pipewire.store(true, Ordering::Relaxed);
+        self.probe_pipewire();
     }
 
     /// Returns the directory currently playing or paused in audition playback, if any.
@@ -3935,6 +3947,8 @@ done
                 logind: crate::autopause::LogindTarget::Disabled,
             },
         );
+
+        svc.assume_pipewire();
 
         let (sub_srv, sub_cli) = UnixStream::pair().unwrap();
         sub_cli

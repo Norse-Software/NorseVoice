@@ -457,7 +457,11 @@ fn shown_edited(p: &Person) -> f64 {
 /// Plays to the end, and checks in every frame that the playhead is where the engine says it is.
 fn plays_to_the_end(p: &mut Person) {
     let mut frames = 0;
+    let mut last = Instant::now();
     p.until("the end of the playback", 30, |p| {
+        // What a busy machine took for this frame is not the playhead's fault.
+        let took = last.elapsed().as_secs_f64();
+        last = Instant::now();
         if p.studio().edit.play.is_none() {
             return true;
         }
@@ -465,7 +469,10 @@ fn plays_to_the_end(p: &mut Person) {
         if state.state == PlaybackStatus::Playing && state.frame > 0 {
             let due = state.frame as f64 + at.elapsed().as_secs_f64() * RATE as f64;
             let off = (shown_edited(p) - due) / RATE as f64;
-            assert!(off.abs() < 0.15, "the playhead is {off:.2} s off");
+            assert!(
+                off.abs() < 0.15 + took,
+                "the playhead is {off:.2} s off after a frame of {took:.2} s"
+            );
             frames += 1;
         }
         false

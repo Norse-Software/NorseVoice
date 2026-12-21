@@ -1087,7 +1087,18 @@ fn a12_e2e_play_pause_stop_and_playback_sync() {
     let resume_from = paused_st.frame.clamp(24_000, edited_frames - 48_000);
     let sel_to = (resume_from + 24_000).min(edited_frames);
 
-    let _ = events.drain();
+    // The event of this stop can come a moment after the answer. Read it here, or it looks like
+    // the end of the next playback.
+    let stop_deadline = Instant::now() + Duration::from_secs(4);
+    while !events.drain().iter().any(
+        |ev| matches!(ev, Event::PlaybackState { state } if state.state == PlaybackStatus::Stopped),
+    ) {
+        assert!(
+            Instant::now() < stop_deadline,
+            "no event for the stopped playback"
+        );
+        std::thread::sleep(Duration::from_millis(10));
+    }
     let Response::PlaybackState { state: pb_sel } = gui
         .call(&Request::StudioPlay {
             take: take_id.into(),
