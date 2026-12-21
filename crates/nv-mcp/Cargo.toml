@@ -23,7 +23,7 @@ serde_json.workspace = true
 toml.workspace = true
 # The official MCP SDK: the server role and the stdio transport only. No network transport, and no
 # macros (the tools are described by hand in src/tools.rs).
-rmcp = { version = "=3.9.0", default-features = false, features = ["server", "transport-io"] }
+rmcp = { version = "=3.16.0", default-features = false, features = ["server", "transport-io"] }
 tokio = { version = "1", default-features = false, features = ["rt"] }
 
 [dev-dependencies]
